@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>किसान Mitra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* =============================================
+   DESIGN TOKENS
+   ============================================= */
+:root {
+  --g950:#052e16; --g900:#14532d; --g800:#166534; --g700:#15803d;
+  --g600:#16a34a; --g500:#22c55e; --g400:#4ade80; --g300:#86efac;
+  --g100:#dcfce7; --g50:#f0fdf4;
+  --a600:#d97706; --a500:#f59e0b; --a100:#fef3c7;
+  --r600:#dc2626; --r100:#fee2e2;
+  --b600:#2563eb; --b100:#dbeafe;
+  --s900:#0f172a; --s800:#1e293b; --s700:#334155;
+  --s500:#64748b; --s400:#94a3b8; --s300:#cbd5e1;
+  --s200:#e2e8f0; --s100:#f1f5f9; --s50:#f8fafc;
+  --white:#ffffff;
+  --font-en:'Baloo 2',cursive;
+  --font-hi:'Noto Sans Devanagari',sans-serif;
+  --r-xs:6px; --r-sm:10px; --r-md:16px; --r-lg:22px; --r-xl:28px;
+  --sh-sm:0 1px 4px rgba(0,0,0,.07);
+  --sh-md:0 4px 18px rgba(0,0,0,.10);
+  --sh-lg:0 8px 36px rgba(0,0,0,.14);
+  --t:.2s cubic-bezier(.4,0,.2,1);
+  --safe-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-en);
+  background:#e8f5e9;
+  color:var(--s900);
+  min-height:100vh;
+  min-height:100dvh;
+  overscroll-behavior:none;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+select{font-family:inherit}
+input{font-family:inherit}
+img{max-width:100%;display:block}
+
+/* =============================================
+   APP SHELL — TRUE MOBILE FRAME
+   ============================================= */
+#app{
+  width:100%;
+  max-width:430px;
+  margin:0 auto;
+  background:var(--white);
+  min-height:100vh;
+  min-height:100dvh;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:var(--sh-lg);
+}
+
+/* =============================================
+   SCREEN SYSTEM
+   ============================================= */
+.screen{
+  display:none;
+  flex-direction:column;
+  flex:1;
+  min-height:100vh;
+  min-height:100dvh;
+}
+.screen.active{display:flex}
+.screen-body{
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding-bottom:calc(72px + var(--safe-bottom));
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.screen.active .screen-body{animation:slideUp .28s ease}
+
+/* =============================================
+   STATUS BAR MOCK (for demo feel)
+   ============================================= */
+.status-bar{
+  height:44px;
+  background:var(--g800);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  font-size:12px;
+  font-weight:600;
+  color:white;
+  flex-shrink:0;
+}
+.status-time{font-size:15px;font-weight:700}
+.status-icons{display:flex;align-items:center;gap:6px}
+
+/* =============================================
+   TOP BAR
+   ============================================= */
+.topbar{
+  background:var(--g800);
+  color:white;
+  padding:12px 16px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+  position:relative;
+}
+.topbar::after{
+  content:'';
+  position:absolute;bottom:-6px;left:0;right:0;height:6px;
+  background:linear-gradient(to bottom,rgba(0,0,0,.06),transparent);
+}
+.topbar-back{
+  width:38px;height:38px;
+  background:rgba(255,255,255,.15);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:white;
+  flex-shrink:0;
+  transition:background var(--t);
+}
+.topbar-back:active{background:rgba(255,255,255,.28)}
+.topbar-titles{flex:1}
+.topbar-en{font-size:16px;font-weight:700;line-height:1.2}
+.topbar-hi{font-family:var(--font-hi);font-size:13px;opacity:.75;margin-top:1px}
+
+/* =============================================
+   ALERT BANNER
+   ============================================= */
+.alert-banner{
+  background:linear-gradient(90deg,#b45309,var(--a500));
+  color:white;
+  padding:10px 16px;
+  display:flex;align-items:flex-start;gap:10px;
+  flex-shrink:0;
+}
+.alert-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:white;flex-shrink:0;margin-top:4px;
+  animation:blink 1.5s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.alert-texts{flex:1}
+.alert-en{font-size:12.5px;font-weight:600;line-height:1.4}
+.alert-hi{font-family:var(--font-hi);font-size:12px;opacity:.85;margin-top:2px;line-height:1.4}
+
+/* =============================================
+   OFFLINE STRIP
+   ============================================= */
+.offline-strip{
+  background:var(--s700);
+  color:white;
+  padding:8px 16px;
+  display:none;align-items:center;gap:8px;
+  font-size:12px;flex-shrink:0;
+}
+.offline-strip.show{display:flex}
+.offline-en{font-weight:600}
+.offline-hi{font-family:var(--font-hi);opacity:.8;font-size:11px}
+
+/* =============================================
+   HOME HEADER
+   ============================================= */
+.home-header{
+  background:linear-gradient(150deg,var(--g900) 0%,var(--g700) 60%,var(--g500) 100%);
+  padding:22px 18px 30px;
+  color:white;
+  position:relative;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.home-header::before{
+  content:'';
+  position:absolute;top:-50px;right:-40px;
+  width:200px;height:200px;
+  background:rgba(255,255,255,.06);
+  border-radius:50%;
+}
+.home-header::after{
+  content:'';
+  position:absolute;bottom:-60px;left:-30px;
+  width:180px;height:180px;
+  background:rgba(255,255,255,.05);
+  border-radius:50%;
+}
+.home-greeting-en{font-size:13px;font-weight:600;opacity:.8;letter-spacing:.04em}
+.home-greeting-hi{font-family:var(--font-hi);font-size:14px;opacity:.9;margin-bottom:4px}
+.home-title-en{font-size:28px;font-weight:800;line-height:1.1}
+.home-title-hi{font-family:var(--font-hi);font-size:16px;opacity:.85;margin-top:3px;font-weight:600}
+
+/* City selector */
+.city-selector{
+  display:flex;align-items:center;gap:8px;
+  margin-top:14px;
+  background:rgba(255,255,255,.18);
+  border-radius:var(--r-sm);
+  padding:10px 14px;
+  cursor:pointer;
+  backdrop-filter:blur(4px);
+  border:1.5px solid rgba(255,255,255,.25);
+  transition:background var(--t);
+}
+.city-selector:active{background:rgba(255,255,255,.28)}
+.city-icon{font-size:18px;flex-shrink:0}
+.city-texts{flex:1}
+.city-en{font-size:13px;font-weight:600}
+.city-hi{font-family:var(--font-hi);font-size:12px;opacity:.8;margin-top:1px}
+.city-arrow{font-size:16px;opacity:.7}
+
+/* Weather row */
+.weather-row{
+  display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;
+}
+.weather-chip{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,.2);
+  border-radius:100px;
+  padding:7px 12px;
+  font-size:12.5px;font-weight:500;
+  border:1px solid rgba(255,255,255,.15);
+}
+.weather-chip svg{width:14px;height:14px;flex-shrink:0}
+
+/* =============================================
+   CITY PICKER MODAL
+   ============================================= */
+.city-modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.5);
+  z-index:500;
+  display:none;align-items:flex-end;
+  animation:fadeOverlay .2s ease;
+}
+.city-modal-overlay.show{display:flex}
+@keyframes fadeOverlay{from{opacity:0}to{opacity:1}}
+.city-modal{
+  background:white;
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  width:100%;
+  max-height:80vh;
+  display:flex;flex-direction:column;
+  animation:panelUp .3s cubic-bezier(.4,0,.2,1);
+}
+@keyframes panelUp{from{transform:translateY(100%)}to{transform:none}}
+.city-modal-header{
+  padding:16px 18px;
+  border-bottom:1px solid var(--s200);
+  flex-shrink:0;
+}
+.city-modal-handle{
+  width:36px;height:4px;background:var(--s300);
+  border-radius:100px;margin:0 auto 14px;
+}
+.city-modal-title-en{font-size:18px;font-weight:700}
+.city-modal-title-hi{font-family:var(--font-hi);font-size:13px;color:var(--s500);margin-top:2px}
+.city-search-wrap{
+  padding:12px 18px;
+  border-bottom:1px solid var(--s100);
+  flex-shrink:0;
+}
+.city-search{
+  width:100%;padding:11px 14px;
+  border:1.5px solid var(--s300);
+  border-radius:var(--r-md);
+  font-size:15px;font-family:var(--font-en);
+  outline:none;
+  background:var(--s50);
+}
+.city-search:focus{border-color:var(--g500);background:white}
+.city-list{overflow-y:auto;flex:1;padding:8px 0}
+.city-item{
+  padding:14px 18px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;
+  transition:background var(--t);
+  border-bottom:1px solid var(--s50);
+}
+.city-item:active{background:var(--g50)}
+.city-item.selected{background:var(--g50)}
+.city-item-icon{
+  width:40px;height:40px;border-radius:var(--r-sm);
+  background:var(--g100);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.city-item-texts{flex:1}
+.city-item-en{font-size:15px;font-weight:600}
+.city-item-hi{font-family:var(--font-hi);font-size:13px;color:var(--s500)}
+.city-item-state{font-size:12px;color:var(--s400)}
+.city-item-check{color:var(--g600);font-size:18px;display:none}
+.city-item.selected .city-item-check{display:block}
+
+/* =============================================
+   MAIN FEATURE CARDS
+   ============================================= */
+.feature-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:20px 16px 8px;
+}
+.feature-card{
+  background:var(--white);
+  border:1.5px solid var(--s100);
+  border-radius:var(--r-lg);
+  padding:18px 14px;
+  cursor:pointer;
+  display:flex;flex-direction:column;gap:10px;
+  box-shadow:var(--sh-sm);
+  transition:box-shadow var(--t),transform var(--t),border-color var(--t);
+  position:relative;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+.feature-card:active{transform:scale(.97);box-shadow:none}
+.feature-card.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
+.feature-card::after{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+  border-radius:var(--r-lg) var(--r-lg) 0 0;
+}
+.feature-card.disease::after{background:linear-gradient(90deg,var(--r600),#f97316)}
+.feature-card.crops::after{background:linear-gradient(90deg,var(--g600),var(--g400))}
+.feature-card.market::after{background:linear-gradient(90deg,var(--a500),#fbbf24)}
+.card-icon-box{
+  width:48px;height:48px;border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+}
+.ic-red{background:var(--r100)}
+.ic-green{background:var(--g100)}
+.ic-amber{background:var(--a100)}
+.card-en{font-size:14px;font-weight:700;color:var(--s900);line-height:1.3}
+.card-hi{font-family:var(--font-hi);font-size:12px;color:var(--s500);margin-top:3px;line-height:1.4}
+.card-arrow{margin-left:auto;color:var(--s400);font-size:20px;flex-shrink:0}
+
+/* =============================================
+   SECTION LABELS (bilingual)
+   ============================================= */
+.section-head{
+  padding:16px 16px 8px;
+}
+.section-en{font-size:11px;font-weight:700;color:var(--s500);text-transform:uppercase;letter-spacing:.08em}
+.section-hi{font-family:var(--font-hi);font-size:12px;color:var(--s400);margin-top:2px}
+
+/* =============================================
+   TIP CARDS
+   ============================================= */
+.tips{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
+.tip{
+  background:var(--g50);
+  border-left:3px solid var(--g500);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:12px 14px;
+}
+.tip-en{font-size:13px;color:var(--g900);font-weight:500;line-height:1.5}
+.tip-hi{font-family:var(--font-hi);font-size:12.5px;color:var(--g700);margin-top:4px;line-height:1.5}
+
+/* =============================================
+   BOTTOM NAV — TRUE MOBILE STYLE
+   ============================================= */
+.bottom-nav{
+  position:fixed;
+  bottom:0;left:50%;
+  transform:translateX(-50%);
+  width:100%;max-width:430px;
+  background:white;
+  border-top:1px solid var(--s100);
+  display:flex;
+  padding-bottom:var(--safe-bottom);
+  box-shadow:0 -4px 24px rgba(0,0,0,.08);
+  z-index:100;
+}
+.nav-item{
+  flex:1;
+  display:flex;flex-direction:column;align-items:center;
+  padding:10px 4px 8px;
+  gap:3px;
+  cursor:pointer;
+  color:var(--s400);
+  transition:color var(--t);
+  position:relative;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-item.active{color:var(--g700)}
+.nav-item.active::before{
+  content:'';
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:28px;height:3px;background:var(--g600);
+  border-radius:0 0 4px 4px;
+}
+.nav-icon{width:24px;height:24px;transition:transform var(--t)}
+.nav-item.active .nav-icon{transform:scale(1.12)}
+.nav-en{font-size:10px;font-weight:600;line-height:1}
+.nav-hi{font-family:var(--font-hi);font-size:10px;line-height:1;opacity:.8}
+
+/* =============================================
+   CONTENT AREA
+   ============================================= */
+.content{padding:16px;display:flex;flex-direction:column;gap:16px;position:relative}
+
+/* =============================================
+   FORM ELEMENTS — MOBILE OPTIMIZED
+   ============================================= */
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{display:flex;flex-direction:column;gap:2px}
+.label-en{font-size:13px;font-weight:700;color:var(--s700)}
+.label-hi{font-family:var(--font-hi);font-size:12px;color:var(--s500)}
+.select-wrap{position:relative}
+.select-wrap::after{
+  content:'';
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  width:0;height:0;
+  border-left:5px solid transparent;
+  border-right:5px solid transparent;
+  border-top:6px solid var(--s500);
+  pointer-events:none;
+}
+.form-select{
+  width:100%;
+  padding:14px 40px 14px 14px;
+  border:1.5px solid var(--s300);
+  border-radius:var(--r-md);
+  font-size:15px;
+  font-family:var(--font-en);
+  color:var(--s900);
+  background:var(--white);
+  outline:none;
+  appearance:none;
+  -webkit-appearance:none;
+  transition:border-color var(--t);
+  min-height:50px;
+}
+.form-select:focus{border-color:var(--g500);box-shadow:0 0 0 3px rgba(34,197,94,.12)}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn-primary{
+  width:100%;
+  min-height:54px;
+  padding:14px 18px;
+  background:linear-gradient(135deg,var(--g800),var(--g600));
+  color:white;border:none;
+  border-radius:var(--r-md);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  cursor:pointer;
+  transition:opacity var(--t),transform var(--t);
+  box-shadow:0 4px 16px rgba(22,101,52,.3);
+}
+.btn-primary:active{transform:scale(.98);opacity:.9}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+.btn-en{font-size:15px;font-weight:700;letter-spacing:.01em}
+.btn-hi{font-family:var(--font-hi);font-size:13px;opacity:.85}
+
+/* =============================================
+   UPLOAD ZONE
+   ============================================= */
+.upload-zone{
+  border:2px dashed var(--s300);
+  border-radius:var(--r-lg);
+  padding:24px 16px;
+  text-align:center;
+  cursor:pointer;
+  background:var(--s50);
+  transition:border-color var(--t),background var(--t);
+  position:relative;overflow:hidden;
+}
+.upload-zone:active,.upload-zone.has-img{border-color:var(--g400);background:var(--g50);border-style:solid}
+.upload-preview{
+  width:100%;max-height:180px;
+  object-fit:cover;border-radius:var(--r-md);
+  margin-bottom:10px;display:none;
+}
+.upload-preview.show{display:block}
+.upload-icon-box{font-size:40px;margin-bottom:10px}
+.upload-en{font-size:15px;font-weight:600;color:var(--s700)}
+.upload-hi{font-family:var(--font-hi);font-size:13px;color:var(--s500);margin-top:4px}
+.samples-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.sample-pill{
+  padding:7px 14px;
+  background:white;
+  border:1.5px solid var(--s300);
+  border-radius:100px;
+  cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  transition:border-color var(--t),background var(--t);
+}
+.sample-pill:active,.sample-pill.sel{border-color:var(--g500);background:var(--g50)}
+.pill-en{font-size:12px;font-weight:600;color:var(--s700)}
+.pill-hi{font-family:var(--font-hi);font-size:11px;color:var(--s500)}
+
+/* =============================================
+   RESULT CARD
+   ============================================= */
+.result-card{
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  box-shadow:var(--sh-md);
+  display:none;
+  animation:slideUp .35s ease;
+}
+.result-card.show{display:block}
+.result-head{padding:18px 16px;display:flex;align-items:flex-start;gap:12px}
+.result-head-icon{font-size:30px;flex-shrink:0;margin-top:2px}
+.result-head-texts{flex:1}
+.result-en{font-size:18px;font-weight:700;line-height:1.2}
+.result-hi{font-family:var(--font-hi);font-size:14px;opacity:.85;margin-top:3px}
+.result-body{background:white;padding:16px}
+.conf-wrap{margin-bottom:14px}
+.conf-row{display:flex;justify-content:space-between;font-size:12px;color:var(--s500);margin-bottom:6px}
+.conf-row span:last-child{font-weight:700;color:var(--s700)}
+.conf-bg{background:var(--s100);border-radius:100px;height:8px;overflow:hidden}
+.conf-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--g600),var(--g400));width:0%;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.info-row{
+  padding:11px 0;
+  border-bottom:1px solid var(--s50);
+  display:flex;flex-direction:column;gap:4px;
+}
+.info-row:last-child{border-bottom:none}
+.info-key-en{font-size:11px;font-weight:700;color:var(--s500);text-transform:uppercase;letter-spacing:.06em}
+.info-key-hi{font-family:var(--font-hi);font-size:11px;color:var(--s400)}
+.info-val-en{font-size:14px;color:var(--s900);font-weight:500;line-height:1.5;margin-top:2px}
+.info-val-hi{font-family:var(--font-hi);font-size:13px;color:var(--s600);line-height:1.5}
+.badge{display:inline-block;padding:3px 12px;border-radius:100px;font-size:12px;font-weight:600}
+.badge-h{background:var(--r100);color:var(--r600)}
+.badge-m{background:var(--a100);color:#92400e}
+.badge-l{background:var(--g100);color:var(--g800)}
+
+/* =============================================
+   CROP RECOMMENDATION CARDS
+   ============================================= */
+.crop-list{display:flex;flex-direction:column;gap:12px}
+.crop-card{
+  background:white;
+  border:1.5px solid var(--s100);
+  border-radius:var(--r-lg);
+  padding:16px;
+  display:flex;gap:12px;
+  box-shadow:var(--sh-sm);
+  opacity:0;transform:translateY(14px);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.crop-card.vis{opacity:1;transform:none}
+.crop-emoji{
+  width:52px;height:52px;
+  background:var(--g50);border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;
+}
+.crop-info{flex:1}
+.crop-name-en{font-size:16px;font-weight:700;color:var(--s900)}
+.crop-name-hi{font-family:var(--font-hi);font-size:13px;color:var(--s500);margin-top:1px}
+.crop-city-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--b100);color:var(--b600);
+  border-radius:100px;padding:3px 10px;
+  font-size:11px;font-weight:600;margin-top:6px;
+}
+.crop-reason-en{font-size:13px;color:var(--s600);line-height:1.55;margin-top:7px}
+.crop-reason-hi{font-family:var(--font-hi);font-size:12.5px;color:var(--s500);line-height:1.55;margin-top:4px}
+.crop-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ctag{background:var(--g50);color:var(--g800);border-radius:100px;padding:3px 10px;font-size:11px;font-weight:600}
+.ctag-hi{font-family:var(--font-hi)}
+.match-pct{font-size:22px;font-weight:800;color:var(--g600);flex-shrink:0}
+
+/* =============================================
+   MARKET SCREEN
+   ============================================= */
+.market-hero{
+  background:linear-gradient(150deg,var(--g900),var(--g700));
+  padding:18px 16px 22px;
+  color:white;
+  flex-shrink:0;
+}
+.market-hero-row{display:flex;justify-content:space-between;align-items:flex-start}
+.market-title-en{font-size:22px;font-weight:800}
+.market-title-hi{font-family:var(--font-hi);font-size:14px;opacity:.8;margin-top:3px}
+.market-date{text-align:right}
+.market-date-num{font-size:24px;font-weight:800}
+.market-date-sub{font-size:11px;opacity:.6;margin-top:2px}
+.market-city-row{
+  display:flex;align-items:center;gap:8px;
+  margin-top:14px;
+  background:rgba(255,255,255,.15);
+  border-radius:var(--r-sm);
+  padding:10px 14px;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.2);
+}
+.market-city-row:active{background:rgba(255,255,255,.25)}
+.market-city-texts{flex:1}
+.market-city-en{font-size:13px;font-weight:600}
+.market-city-hi{font-family:var(--font-hi);font-size:12px;opacity:.8}
+.market-updated{font-size:11px;opacity:.55;margin-top:10px}
+
+/* Filter chips */
+.filter-scroll{
+  display:flex;gap:8px;
+  padding:12px 16px;
+  overflow-x:auto;scrollbar-width:none;
+  flex-shrink:0;
+  border-bottom:1px solid var(--s100);
+}
+.filter-scroll::-webkit-scrollbar{display:none}
+.chip{
+  flex-shrink:0;padding:8px 16px;
+  border-radius:100px;
+  border:1.5px solid var(--s300);
+  background:white;
+  display:flex;flex-direction:column;align-items:center;
+  cursor:pointer;transition:all var(--t);
+  -webkit-tap-highlight-color:transparent;
+}
+.chip.on{background:var(--g700);border-color:var(--g700);color:white}
+.chip-en{font-size:12px;font-weight:700}
+.chip-hi{font-family:var(--font-hi);font-size:11px;opacity:.85}
+.chip.on .chip-en,.chip.on .chip-hi{color:white}
+
+/* Price list */
+.price-list{padding:10px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.price-card{
+  background:white;
+  border:1.5px solid var(--s100);
+  border-radius:var(--r-md);
+  padding:14px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;
+  box-shadow:var(--sh-sm);
+  transition:box-shadow var(--t),border-color var(--t);
+  -webkit-tap-highlight-color:transparent;
+}
+.price-card:active{box-shadow:none;border-color:var(--g300)}
+.p-icon{
+  width:44px;height:44px;
+  background:var(--g50);border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.p-info{flex:1}
+.p-crop-en{font-size:15px;font-weight:700;color:var(--s900)}
+.p-crop-hi{font-family:var(--font-hi);font-size:12px;color:var(--s500)}
+.p-mandi{font-size:11px;color:var(--s400);margin-top:2px}
+.p-right{text-align:right;flex-shrink:0}
+.p-amount{font-size:17px;font-weight:800;color:var(--s900)}
+.p-unit{font-size:11px;color:var(--s500)}
+.p-trend{font-size:13px;font-weight:700;margin-top:2px}
+.up{color:#16a34a}.down{color:var(--r600)}.stable{color:var(--s500)}
+
+/* =============================================
+   DETAIL BOTTOM SHEET
+   ============================================= */
+.sheet-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.5);
+  z-index:300;
+  display:none;align-items:flex-end;
+}
+.sheet-overlay.show{display:flex}
+.sheet{
+  background:white;
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  padding:16px 18px calc(24px + var(--safe-bottom));
+  width:100%;max-height:85vh;
+  overflow-y:auto;
+  animation:panelUp .3s cubic-bezier(.4,0,.2,1);
+}
+.sheet-handle{
+  width:36px;height:4px;background:var(--s300);
+  border-radius:100px;margin:0 auto 16px;
+}
+.sheet-crop-row{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sheet-icon{font-size:36px}
+.sheet-crop-en{font-size:20px;font-weight:800}
+.sheet-crop-hi{font-family:var(--font-hi);font-size:14px;color:var(--s500)}
+.sheet-price-block{margin-left:auto;text-align:right}
+.sheet-price-en{font-size:26px;font-weight:800;color:var(--s900)}
+.sheet-price-hi{font-family:var(--font-hi);font-size:12px;color:var(--s500);margin-top:2px}
+.chart-label{font-size:11px;font-weight:700;color:var(--s500);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.chart-label-hi{font-family:var(--font-hi);font-size:11px;color:var(--s400)}
+.bar-chart{
+  display:flex;align-items:flex-end;gap:6px;
+  height:90px;margin-bottom:24px;
+}
+.bar{
+  flex:1;border-radius:4px 4px 0 0;
+  background:var(--g100);
+  position:relative;transition:height .5s ease;
+}
+.bar.peak{background:var(--g500)}
+.bar .bv{
+  position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+  font-size:9px;color:var(--s600);white-space:nowrap;font-weight:600;
+}
+.bar .bl{
+  position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+  font-size:9px;color:var(--s500);white-space:nowrap;
+}
+.sheet-info-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--s50);
+}
+.sheet-info-row:last-child{border-bottom:none}
+.shi-left{}
+.shi-key-en{font-size:11px;font-weight:700;color:var(--s500);text-transform:uppercase;letter-spacing:.05em}
+.shi-key-hi{font-family:var(--font-hi);font-size:11px;color:var(--s400);margin-top:1px}
+.shi-val{font-size:14px;font-weight:700;color:var(--s900);text-align:right}
+.shi-val-hi{font-family:var(--font-hi);font-size:12px;color:var(--s600);text-align:right;margin-top:1px}
+
+/* =============================================
+   LOADING OVERLAY
+   ============================================= */
+.loading-ov{
+  position:absolute;inset:0;
+  background:rgba(255,255,255,.88);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:14px;z-index:50;
+  border-radius:inherit;
+}
+.loading-ov.show{display:flex}
+.spinner{
+  width:40px;height:40px;
+  border:3px solid var(--s100);
+  border-top-color:var(--g600);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-en{font-size:14px;font-weight:600;color:var(--s600)}
+.loading-hi{font-family:var(--font-hi);font-size:13px;color:var(--s500);margin-top:2px}
+
+/* =============================================
+   VOICE FAB
+   ============================================= */
+.voice-fab{
+  position:fixed;
+  bottom:calc(72px + var(--safe-bottom) + 12px);
+  right:16px;
+  width:56px;height:56px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--g800),var(--g600));
+  color:white;border:none;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(22,101,52,.45);
+  z-index:99;
+  transition:transform var(--t);
+  -webkit-tap-highlight-color:transparent;
+}
+.voice-fab:active{transform:scale(.94)}
+.voice-fab.rec{background:linear-gradient(135deg,#991b1b,var(--r600));animation:voicePulse 1s infinite}
+@keyframes voicePulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.4)}50%{box-shadow:0 0 0 12px rgba(220,38,38,0)}}
+
+/* =============================================
+   TOAST
+   ============================================= */
+.toast{
+  position:fixed;
+  bottom:calc(80px + var(--safe-bottom));
+  left:50%;transform:translateX(-50%) translateY(16px);
+  background:var(--s900);color:white;
+  padding:10px 20px;border-radius:100px;
+  opacity:0;transition:all .3s ease;
+  pointer-events:none;z-index:600;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast-en{font-size:13px;font-weight:600}
+.toast-hi{font-family:var(--font-hi);font-size:12px;opacity:.8}
+
+/* =============================================
+   STEP INDICATOR
+   ============================================= */
+.steps{display:flex;gap:6px;padding:14px 16px 4px}
+.step{flex:1;height:3px;border-radius:100px;background:var(--s200);transition:background .3s}
+.step.done{background:var(--g500)}
+
+/* =============================================
+   EMPTY / NO CITY
+   ============================================= */
+.empty-state{
+  text-align:center;padding:36px 20px;
+  color:var(--s500);
+}
+.empty-icon{font-size:48px;margin-bottom:12px;opacity:.4}
+.empty-en{font-size:15px;font-weight:600;color:var(--s600)}
+.empty-hi{font-family:var(--font-hi);font-size:14px;color:var(--s400);margin-top:6px}
+
+/* =============================================
+   SCROLLBAR HIDE
+   ============================================= */
+.screen-body::-webkit-scrollbar{display:none}
+.screen-body{scrollbar-width:none}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-en" id="toast-en"></div>
+  <div class="toast-hi" id="toast-hi"></div>
+</div>
+
+<!-- VOICE FAB -->
+<button class="voice-fab" id="voiceFab" onclick="toggleVoice()">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+    <line x1="12" y1="19" x2="12" y2="23"/>
+    <line x1="8" y1="23" x2="16" y2="23"/>
+  </svg>
+</button>
+
+<!-- CITY PICKER MODAL -->
+<div class="city-modal-overlay" id="cityModal" onclick="closeCityModal(event)">
+  <div class="city-modal">
+    <div class="city-modal-header">
+      <div class="city-modal-handle"></div>
+      <div class="city-modal-title-en">Select Your City</div>
+      <div class="city-modal-title-hi">अपना शहर चुनें</div>
+    </div>
+    <div class="city-search-wrap">
+      <input class="city-search" id="citySearch" placeholder="Search city / शहर खोजें..." oninput="filterCities(this.value)" />
+    </div>
+    <div class="city-list" id="cityList"></div>
+  </div>
+</div>
+
+<!-- MARKET DETAIL SHEET -->
+<div class="sheet-overlay" id="sheetOverlay" onclick="closeSheet(event)">
+  <div class="sheet" id="sheetContent"></div>
+</div>
+
+<!-- ============================================
+     SCREEN: HOME
+     ============================================ -->
+<div class="screen active" id="screen-home">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div class="status-time" id="statusTime">9:41</div>
+    <div class="status-icons">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="white"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0" width="3" height="12" rx="1"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" opacity=".4"/></svg>
+      <svg width="16" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="white"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="22" height="10" rx="3" stroke="white" stroke-width="1.5"/><rect x="22.5" y="3.5" width="2" height="5" rx="1" fill="white" opacity=".4"/><rect x="1.5" y="2.5" width="16" height="7" rx="2" fill="white"/></svg>
+    </div>
+  </div>
+
+  <!-- Alert Banner -->
+  <div class="alert-banner">
+    <div class="alert-dot"></div>
+    <div class="alert-texts">
+      <div class="alert-en">Rain expected in your area in the next 48 hours — plan irrigation accordingly</div>
+      <div class="alert-hi">आपके क्षेत्र में अगले 48 घंटों में बारिश की संभावना — सिंचाई की योजना बनाएं</div>
+    </div>
+  </div>
+
+  <!-- Offline Strip -->
+  <div class="offline-strip" id="offlineStrip">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+    <div><div class="offline-en">Low connectivity — limited features</div><div class="offline-hi">कम इंटरनेट — सीमित सुविधाएं</div></div>
+  </div>
+
+  <div class="screen-body">
+    <!-- Home Header -->
+    <div class="home-header">
+      <div class="home-greeting-en">Good Morning, Kisan</div>
+      <div class="home-greeting-hi">नमस्ते किसान भाई</div>
+      <div class="home-title-en">Kisan Mitra</div>
+      <div class="home-title-hi">किसान Mitra</div>
+
+      <!-- City Selector -->
+      <div class="city-selector" onclick="openCityModal()">
+        <div class="city-icon">📍</div>
+        <div class="city-texts">
+          <div class="city-en" id="home-city-en">Select Your City</div>
+          <div class="city-hi" id="home-city-hi">अपना शहर चुनें</div>
+        </div>
+        <div class="city-arrow">›</div>
+      </div>
+
+      <!-- Weather -->
+      <div class="weather-row" id="weatherRow">
+        <div class="weather-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span id="weatherTemp">--°C</span>
+        </div>
+        <div class="weather-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>
+          <span id="weatherDesc">--</span>
+        </div>
+        <div class="weather-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6v6l4 2"/></svg>
+          <span id="weatherHumid">Humidity --%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="feature-grid">
+      <div class="feature-card disease" onclick="navigate('disease')">
+        <div class="card-icon-box ic-red">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 8v4"/><circle cx="11" cy="15" r=".5" fill="#dc2626"/></svg>
+        </div>
+        <div>
+          <div class="card-en">Crop Disease Detection</div>
+          <div class="card-hi">फसल रोग पहचान</div>
+        </div>
+      </div>
+
+      <div class="feature-card crops" onclick="navigate('recommend')">
+        <div class="card-icon-box ic-green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M12 22V12"/><path d="M20 7C20 7 15 12 12 12 9 12 4 7 4 7"/><path d="M20 7C20 7 16 2 12 2 8 2 4 7 4 7"/></svg>
+        </div>
+        <div>
+          <div class="card-en">What Should I Grow?</div>
+          <div class="card-hi">क्या उगाएं?</div>
+        </div>
+      </div>
+
+      <div class="feature-card market wide" onclick="navigate('market')">
+        <div class="card-icon-box ic-amber">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div style="flex:1">
+          <div class="card-en">Mandi Market Prices</div>
+          <div class="card-hi">मंडी भाव देखें — Live price trends</div>
+        </div>
+        <div class="card-arrow">›</div>
+      </div>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="section-head">
+      <div class="section-en">Seasonal Tips</div>
+      <div class="section-hi">मौसमी सलाह</div>
+    </div>
+    <div class="tips" id="homeTips">
+      <div class="tip">
+        <div class="tip-en">Rabi season begins soon. Ideal time to prepare soil for wheat and mustard sowing in North India.</div>
+        <div class="tip-hi">रबी मौसम जल्द शुरू होगा। उत्तर भारत में गेहूं और सरसों की बुवाई के लिए मिट्टी तैयार करने का उचित समय है।</div>
+      </div>
+      <div class="tip">
+        <div class="tip-en">Drip irrigation can reduce water usage by 50% — consider it for your next sowing cycle.</div>
+        <div class="tip-hi">टपक सिंचाई से पानी की खपत 50% कम हो सकती है — अगले बुवाई चक्र के लिए इसे अपनाने पर विचार करें।</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="navigate('home')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="nav-en">Home</span>
+      <span class="nav-hi">होम</span>
+    </button>
+    <button class="nav-item" onclick="navigate('disease')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="nav-en">Disease</span>
+      <span class="nav-hi">रोग</span>
+    </button>
+    <button class="nav-item" onclick="navigate('recommend')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12"/><path d="M20 7s-5 5-8 5-8-5-8-5"/><path d="M20 7S16 2 12 2 4 7 4 7"/></svg>
+      <span class="nav-en">Crops</span>
+      <span class="nav-hi">फसल</span>
+    </button>
+    <button class="nav-item" onclick="navigate('market')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span class="nav-en">Market</span>
+      <span class="nav-hi">मंडी</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ============================================
+     SCREEN: DISEASE
+     ============================================ -->
+<div class="screen" id="screen-disease">
+  <div class="status-bar"><div class="status-time" id="dStatusTime">9:41</div><div class="status-icons"><svg width="16" height="12" viewBox="0 0 16 12" fill="white"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0" width="3" height="12" rx="1"/></svg></div></div>
+  <div class="topbar">
+    <button class="topbar-back" onclick="navigate('home')">‹</button>
+    <div class="topbar-titles">
+      <div class="topbar-en">Crop Disease Detection</div>
+      <div class="topbar-hi">फसल रोग पहचान</div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step done" id="ds1"></div>
+    <div class="step" id="ds2"></div>
+    <div class="step" id="ds3"></div>
+  </div>
+  <div class="screen-body">
+    <div class="content" style="position:relative">
+      <div class="loading-ov" id="diseaseLoad">
+        <div class="spinner"></div>
+        <div class="loading-en">Analyzing crop image...</div>
+        <div class="loading-hi">फसल की छवि का विश्लेषण हो रहा है...</div>
+      </div>
+
+      <!-- Upload -->
+      <div class="form-group">
+        <div class="form-label">
+          <span class="label-en">Upload Crop Photo</span>
+          <span class="label-hi">फसल की फोटो अपलोड करें</span>
+        </div>
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+          <img class="upload-preview" id="uploadPreview" src="" alt=""/>
+          <div id="uploadPlaceholder">
+            <div class="upload-icon-box">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div class="upload-en">Tap to upload photo</div>
+            <div class="upload-hi">फोटो अपलोड करने के लिए टैप करें</div>
+          </div>
+          <div class="samples-row">
+            <div class="sample-pill" onclick="pickSample(event,'leaf_spot')"><span class="pill-en">Leaf Spot</span><span class="pill-hi">पत्ती धब्बा</span></div>
+            <div class="sample-pill" onclick="pickSample(event,'rust')"><span class="pill-en">Rust</span><span class="pill-hi">रतुआ</span></div>
+            <div class="sample-pill" onclick="pickSample(event,'blight')"><span class="pill-en">Blight</span><span class="pill-hi">झुलसा</span></div>
+            <div class="sample-pill" onclick="pickSample(event,'healthy')"><span class="pill-en">Healthy</span><span class="pill-hi">स्वस्थ</span></div>
+          </div>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleUpload(event)"/>
+      </div>
+
+      <!-- Crop Type -->
+      <div class="form-group">
+        <div class="form-label">
+          <span class="label-en">Crop Type</span>
+          <span class="label-hi">फसल का प्रकार</span>
+        </div>
+        <div class="select-wrap">
+          <select class="form-select" id="cropTypeSelect">
+            <option value="">Select crop / फसल चुनें</option>
+            <option value="wheat">Wheat — गेहूं</option>
+            <option value="rice">Rice — धान</option>
+            <option value="maize">Maize — मक्का</option>
+            <option value="tomato">Tomato — टमाटर</option>
+            <option value="potato">Potato — आलू</option>
+            <option value="mustard">Mustard — सरसों</option>
+            <option value="sugarcane">Sugarcane — गन्ना</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="runDiseaseAnalysis()" id="analyzeBtn">
+        <span class="btn-en">Analyze Disease</span>
+        <span class="btn-hi">रोग पहचानें</span>
+      </button>
+
+      <!-- Result -->
+      <div class="result-card" id="diseaseResult">
+        <div class="result-head" id="resultHead">
+          <div class="result-head-icon" id="rIcon"></div>
+          <div class="result-head-texts">
+            <div class="result-en" id="rNameEn"></div>
+            <div class="result-hi" id="rNameHi"></div>
+          </div>
+        </div>
+        <div class="result-body">
+          <div class="conf-wrap">
+            <div class="conf-row">
+              <span>AI Confidence / AI विश्वसनीयता</span>
+              <span id="confVal"></span>
+            </div>
+            <div class="conf-bg"><div class="conf-fill" id="confBar"></div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-key-en">Severity / गंभीरता</div>
+            <div class="info-val-en" id="rSev"></div>
+          </div>
+          <div class="info-row">
+            <div class="info-key-en">Cause</div>
+            <div class="info-key-hi">कारण</div>
+            <div class="info-val-en" id="rCauseEn"></div>
+            <div class="info-val-hi" id="rCauseHi"></div>
+          </div>
+          <div class="info-row">
+            <div class="info-key-en">Treatment</div>
+            <div class="info-key-hi">उपचार</div>
+            <div class="info-val-en" id="rTreatEn"></div>
+            <div class="info-val-hi" id="rTreatHi"></div>
+          </div>
+          <div class="info-row">
+            <div class="info-key-en">Prevention</div>
+            <div class="info-key-hi">बचाव</div>
+            <div class="info-val-en" id="rPrevEn"></div>
+            <div class="info-val-hi" id="rPrevHi"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-item" onclick="navigate('home')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-en">Home</span><span class="nav-hi">होम</span></button>
+    <button class="nav-item active" onclick="navigate('disease')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-en">Disease</span><span class="nav-hi">रोग</span></button>
+    <button class="nav-item" onclick="navigate('recommend')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12"/><path d="M20 7s-5 5-8 5-8-5-8-5"/><path d="M20 7S16 2 12 2 4 7 4 7"/></svg><span class="nav-en">Crops</span><span class="nav-hi">फसल</span></button>
+    <button class="nav-item" onclick="navigate('market')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="nav-en">Market</span><span class="nav-hi">मंडी</span></button>
+  </nav>
+</div>
+
+<!-- ============================================
+     SCREEN: RECOMMEND
+     ============================================ -->
+<div class="screen" id="screen-recommend">
+  <div class="status-bar"><div class="status-time" id="rStatusTime">9:41</div><div class="status-icons"><svg width="16" height="12" viewBox="0 0 16 12" fill="white"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0" width="3" height="12" rx="1"/></svg></div></div>
+  <div class="topbar">
+    <button class="topbar-back" onclick="navigate('home')">‹</button>
+    <div class="topbar-titles">
+      <div class="topbar-en">Crop Recommendation</div>
+      <div class="topbar-hi">फसल सलाह</div>
+    </div>
+  </div>
+  <div class="screen-body">
+    <div class="content" style="position:relative">
+      <div class="loading-ov" id="recLoad">
+        <div class="spinner"></div>
+        <div class="loading-en">Finding best crops for you...</div>
+        <div class="loading-hi">आपके लिए सर्वोत्तम फसलें खोजी जा रही हैं...</div>
+      </div>
+
+      <!-- City Display -->
+      <div style="background:var(--g50);border-radius:var(--r-md);padding:12px 14px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--g200,#bbf7d0)">
+        <span style="font-size:20px">📍</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--g800)" id="recCityEn">No city selected</div>
+          <div style="font-family:var(--font-hi);font-size:12px;color:var(--g600)" id="recCityHi">कोई शहर नहीं चुना</div>
+        </div>
+        <button onclick="openCityModal()" style="margin-left:auto;background:var(--g700);color:white;border:none;border-radius:var(--r-sm);padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;">Change</button>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label"><span class="label-en">Season</span><span class="label-hi">मौसम</span></div>
+        <div class="select-wrap">
+          <select class="form-select" id="seasonSel">
+            <option value="">Select season / मौसम चुनें</option>
+            <option value="kharif">Kharif — खरीफ (Jun–Oct)</option>
+            <option value="rabi">Rabi — रबी (Nov–Mar)</option>
+            <option value="zaid">Zaid — जायद (Mar–Jun)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label"><span class="label-en">Water Availability</span><span class="label-hi">पानी की उपलब्धता</span></div>
+        <div class="select-wrap">
+          <select class="form-select" id="waterSel">
+            <option value="">Select / चुनें</option>
+            <option value="low">Low — कम (Rain-fed only)</option>
+            <option value="medium">Medium — मध्यम (Partial irrigation)</option>
+            <option value="high">High — अधिक (Full irrigation)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label"><span class="label-en">Soil Type</span><span class="label-hi">मिट्टी का प्रकार</span></div>
+        <div class="select-wrap">
+          <select class="form-select" id="soilSel">
+            <option value="">Select soil / मिट्टी चुनें</option>
+            <option value="alluvial">Alluvial — जलोढ़ मिट्टी</option>
+            <option value="black">Black Clay — काली मिट्टी</option>
+            <option value="red">Red Laterite — लाल मिट्टी</option>
+            <option value="sandy">Sandy — बलुई मिट्टी</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="getRecommendations()">
+        <span class="btn-en">Get Recommendations</span>
+        <span class="btn-hi">सलाह प्राप्त करें</span>
+      </button>
+
+      <div id="recResults" style="display:none">
+        <div class="section-head" style="padding:4px 0 12px">
+          <div class="section-en">Recommended Crops</div>
+          <div class="section-hi">अनुशंसित फसलें</div>
+        </div>
+        <div class="crop-list" id="cropList"></div>
+      </div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-item" onclick="navigate('home')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-en">Home</span><span class="nav-hi">होम</span></button>
+    <button class="nav-item" onclick="navigate('disease')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-en">Disease</span><span class="nav-hi">रोग</span></button>
+    <button class="nav-item active" onclick="navigate('recommend')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12"/><path d="M20 7s-5 5-8 5-8-5-8-5"/><path d="M20 7S16 2 12 2 4 7 4 7"/></svg><span class="nav-en">Crops</span><span class="nav-hi">फसल</span></button>
+    <button class="nav-item" onclick="navigate('market')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="nav-en">Market</span><span class="nav-hi">मंडी</span></button>
+  </nav>
+</div>
+
+<!-- ============================================
+     SCREEN: MARKET
+     ============================================ -->
+<div class="screen" id="screen-market">
+  <div class="status-bar"><div class="status-time" id="mStatusTime">9:41</div><div class="status-icons"><svg width="16" height="12" viewBox="0 0 16 12" fill="white"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0" width="3" height="12" rx="1"/></svg></div></div>
+  <div class="market-hero">
+    <div class="market-hero-row">
+      <div>
+        <div class="market-title-en">Mandi Prices</div>
+        <div class="market-title-hi">मंडी भाव</div>
+      </div>
+      <div class="market-date">
+        <div class="market-date-num">29 Mar</div>
+        <div class="market-date-sub">2026</div>
+      </div>
+    </div>
+    <div class="market-city-row" onclick="openCityModal()">
+      <span style="font-size:18px">📍</span>
+      <div class="market-city-texts">
+        <div class="market-city-en" id="mktCityEn">Select city for local prices</div>
+        <div class="market-city-hi" id="mktCityHi">स्थानीय भाव के लिए शहर चुनें</div>
+      </div>
+      <span style="opacity:.7">›</span>
+    </div>
+    <div class="market-updated">Last updated / अंतिम अपडेट: Today 8:30 AM IST</div>
+  </div>
+
+  <div class="filter-scroll" id="mktFilter">
+    <div class="chip on" onclick="filterMkt('all',this)"><span class="chip-en">All</span><span class="chip-hi">सभी</span></div>
+    <div class="chip" onclick="filterMkt('cereal',this)"><span class="chip-en">Cereals</span><span class="chip-hi">अनाज</span></div>
+    <div class="chip" onclick="filterMkt('pulse',this)"><span class="chip-en">Pulses</span><span class="chip-hi">दालें</span></div>
+    <div class="chip" onclick="filterMkt('vegetable',this)"><span class="chip-en">Vegetables</span><span class="chip-hi">सब्जियां</span></div>
+    <div class="chip" onclick="filterMkt('oilseed',this)"><span class="chip-en">Oilseeds</span><span class="chip-hi">तिलहन</span></div>
+  </div>
+
+  <div class="screen-body" style="padding-bottom:calc(72px + var(--safe-bottom))">
+    <div class="price-list" id="priceList"></div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item" onclick="navigate('home')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-en">Home</span><span class="nav-hi">होम</span></button>
+    <button class="nav-item" onclick="navigate('disease')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-en">Disease</span><span class="nav-hi">रोग</span></button>
+    <button class="nav-item" onclick="navigate('recommend')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12"/><path d="M20 7s-5 5-8 5-8-5-8-5"/><path d="M20 7S16 2 12 2 4 7 4 7"/></svg><span class="nav-en">Crops</span><span class="nav-hi">फसल</span></button>
+    <button class="nav-item active" onclick="navigate('market')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="nav-en">Market</span><span class="nav-hi">मंडी</span></button>
+  </nav>
+</div>
+
+</div><!-- end #app -->
+
+<script>
+/* =============================================
+   CITY DATABASE — City-specific data
+   ============================================= */
+const CITIES = [
+  {id:'LKO', en:'Lucknow', hi:'लखनऊ', state:'Uttar Pradesh', stateHi:'उत्तर प्रदेश', icon:'🏛', zone:'north', temp:'29°C', humid:'65%', weather:'Partly Cloudy / आंशिक बादल', mandis:['Lucknow Mandi','Amausi Mandi']},
+  {id:'KNP', en:'Kanpur', hi:'कानपुर', state:'Uttar Pradesh', stateHi:'उत्तर प्रदेश', icon:'🏭', zone:'north', temp:'30°C', humid:'62%', weather:'Clear / साफ', mandis:['Kanpur Mandi','Chakeri Mandi']},
+  {id:'AGR', en:'Agra', hi:'आगरा', state:'Uttar Pradesh', stateHi:'उत्तर प्रदेश', icon:'🕌', zone:'north', temp:'31°C', humid:'58%', weather:'Sunny / धूप', mandis:['Agra Mandi','Firozabad Mandi']},
+  {id:'VAR', en:'Varanasi', hi:'वाराणसी', state:'Uttar Pradesh', stateHi:'उत्तर प्रदेश', icon:'🕯', zone:'north', temp:'28°C', humid:'70%', weather:'Humid / उमस', mandis:['Varanasi Mandi','Jaunpur Mandi']},
+  {id:'PYG', en:'Prayagraj', hi:'प्रयागराज', state:'Uttar Pradesh', stateHi:'उत्तर प्रदेश', icon:'🌊', zone:'north', temp:'29°C', humid:'68%', weather:'Partly Cloudy / आंशिक बादल', mandis:['Prayagraj Mandi','Naini Mandi']},
+  {id:'AMR', en:'Amritsar', hi:'अमृतसर', state:'Punjab', stateHi:'पंजाब', icon:'⭐', zone:'north', temp:'27°C', humid:'55%', weather:'Clear / साफ', mandis:['Amritsar Grain Market']},
+  {id:'LDH', en:'Ludhiana', hi:'लुधियाना', state:'Punjab', stateHi:'पंजाब', icon:'🏗', zone:'north', temp:'26°C', humid:'52%', weather:'Clear / साफ', mandis:['Ludhiana Mandi','Grain Market']},
+  {id:'CHD', en:'Chandigarh', hi:'चंडीगढ़', state:'Haryana', stateHi:'हरियाणा', icon:'🌳', zone:'north', temp:'26°C', humid:'54%', weather:'Breezy / हवादार', mandis:['Sector 26 Mandi']},
+  {id:'KRN', en:'Karnal', hi:'करनाल', state:'Haryana', stateHi:'हरियाणा', icon:'🌾', zone:'north', temp:'28°C', humid:'57%', weather:'Sunny / धूप', mandis:['Karnal Mandi','Anaj Mandi']},
+  {id:'MUM', en:'Mumbai', hi:'मुंबई', state:'Maharashtra', stateHi:'महाराष्ट्र', icon:'🌊', zone:'west', temp:'33°C', humid:'80%', weather:'Humid / उमस', mandis:['Vashi APMC Mandi']},
+  {id:'PUN', en:'Pune', hi:'पुणे', state:'Maharashtra', stateHi:'महाराष्ट्र', icon:'🏔', zone:'west', temp:'30°C', humid:'60%', weather:'Pleasant / सुहावना', mandis:['Market Yard Mandi']},
+  {id:'NGP', en:'Nagpur', hi:'नागपुर', state:'Maharashtra', stateHi:'महाराष्ट्र', icon:'🍊', zone:'central', temp:'35°C', humid:'40%', weather:'Hot / गरम', mandis:['Nagpur Mandi']},
+  {id:'IND', en:'Indore', hi:'इंदौर', state:'Madhya Pradesh', stateHi:'मध्य प्रदेश', icon:'🏙', zone:'central', temp:'34°C', humid:'42%', weather:'Hot / गरम', mandis:['Indore Mandi','Chhotagawad Mandi']},
+  {id:'BPL', en:'Bhopal', hi:'भोपाल', state:'Madhya Pradesh', stateHi:'मध्य प्रदेश', icon:'🌿', zone:'central', temp:'33°C', humid:'45%', weather:'Partly Cloudy / आंशिक बादल', mandis:['Bhopal Krishi Mandi']},
+  {id:'JPR', en:'Jaipur', hi:'जयपुर', state:'Rajasthan', stateHi:'राजस्थान', icon:'🏰', zone:'west', temp:'36°C', humid:'30%', weather:'Dry & Sunny / शुष्क', mandis:['Muhana Mandi']},
+  {id:'JDH', en:'Jodhpur', hi:'जोधपुर', state:'Rajasthan', stateHi:'राजस्थान', icon:'🏜', zone:'west', temp:'38°C', humid:'25%', weather:'Hot & Dry / गरम शुष्क', mandis:['Jodhpur Mandi']},
+  {id:'AMD', en:'Ahmedabad', hi:'अहमदाबाद', state:'Gujarat', stateHi:'गुजरात', icon:'🏗', zone:'west', temp:'35°C', humid:'38%', weather:'Hot / गरम', mandis:['Ahmedabad APMC']},
+  {id:'RJT', en:'Rajkot', hi:'राजकोट', state:'Gujarat', stateHi:'गुजरात', icon:'🌻', zone:'west', temp:'34°C', humid:'40%', weather:'Hot / गरम', mandis:['Rajkot Mandi']},
+  {id:'KOL', en:'Kolkata', hi:'कोलकाता', state:'West Bengal', stateHi:'पश्चिम बंगाल', icon:'🌉', zone:'east', temp:'32°C', humid:'78%', weather:'Humid / उमस', mandis:['Koley Market','Maniktala Market']},
+  {id:'PTNA', en:'Patna', hi:'पटना', state:'Bihar', stateHi:'बिहार', icon:'🏛', zone:'east', temp:'30°C', humid:'72%', weather:'Partly Cloudy / आंशिक बादल', mandis:['Patna Mandi','Gandhi Maidan Market']},
+  {id:'HYD', en:'Hyderabad', hi:'हैदराबाद', state:'Telangana', stateHi:'तेलंगाना', icon:'🕌', zone:'south', temp:'34°C', humid:'45%', weather:'Warm / गर्म', mandis:['Bowenpally Mandi']},
+  {id:'BNG', en:'Bengaluru', hi:'बेंगलुरु', state:'Karnataka', stateHi:'कर्नाटक', icon:'🌆', zone:'south', temp:'28°C', humid:'55%', weather:'Pleasant / सुहावना', mandis:['Yeshwanthpur APMC']},
+  {id:'CHN', en:'Chennai', hi:'चेन्नई', state:'Tamil Nadu', stateHi:'तमिलनाडु', icon:'🌊', zone:'south', temp:'35°C', humid:'75%', weather:'Hot & Humid / गर्म उमस', mandis:['Koyambedu Market']},
+];
+
+// City-based market price modifiers (price multiplier per city zone)
+const ZONE_MODS = {
+  north: 1.00, west: 1.05, central: 0.98, east: 0.97, south: 1.03
+};
+
+// Base market data
+const BASE_MARKET = [
+  {id:1, cropEn:'Wheat', cropHi:'गेहूं', icon:'🌾', cat:'cereal', basePrice:2250, change:45, trend:'up', unit:'per quintal / प्रति क्विंटल', hist:[2100,2150,2180,2200,2220,2250], msp:2275},
+  {id:2, cropEn:'Rice', cropHi:'धान', icon:'🌾', cat:'cereal', basePrice:1950, change:-30, trend:'down', unit:'per quintal / प्रति क्विंटल', hist:[2050,2020,1990,1970,1960,1950], msp:2183},
+  {id:3, cropEn:'Maize', cropHi:'मक्का', icon:'🌽', cat:'cereal', basePrice:1800, change:20, trend:'up', unit:'per quintal / प्रति क्विंटल', hist:[1740,1760,1775,1785,1790,1800], msp:2090},
+  {id:4, cropEn:'Bajra', cropHi:'बाजरा', icon:'🌾', cat:'cereal', basePrice:2150, change:0, trend:'stable', unit:'per quintal / प्रति क्विंटल', hist:[2130,2140,2145,2148,2150,2150], msp:2500},
+  {id:5, cropEn:'Arhar Dal', cropHi:'अरहर दाल', icon:'🫘', cat:'pulse', basePrice:6800, change:250, trend:'up', unit:'per quintal / प्रति क्विंटल', hist:[6200,6350,6450,6550,6650,6800], msp:7000},
+  {id:6, cropEn:'Moong Dal', cropHi:'मूंग दाल', icon:'🫘', cat:'pulse', basePrice:7400, change:150, trend:'up', unit:'per quintal / प्रति क्विंटल', hist:[7100,7150,7200,7280,7350,7400], msp:8682},
+  {id:7, cropEn:'Chana', cropHi:'चना', icon:'🫘', cat:'pulse', basePrice:5200, change:-80, trend:'down', unit:'per quintal / प्रति क्विंटल', hist:[5500,5450,5380,5320,5260,5200], msp:5440},
+  {id:8, cropEn:'Masoor', cropHi:'मसूर', icon:'🫘', cat:'pulse', basePrice:5600, change:100, trend:'up', unit:'per quintal / प्रति क्विंटल', hist:[5350,5400,5450,5500,5560,5600], msp:6425},
+  {id:9, cropEn:'Tomato', cropHi:'टमाटर', icon:'🍅', cat:'vegetable', basePrice:1200, change:-200, trend:'down', unit:'per quintal / प्रति क्विंटल', hist:[1800,1600,1500,1400,1300,1200], msp:null},
+  {id:10, cropEn:'Onion', cropHi:'प्याज', icon:'🧅', cat:'vegetable', basePrice:800, change:50, trend:'up', unit:'per quintal / प्रति क्विंटल', hist:[650,680,720,760,780,800], msp:null},
+  {id:11, cropEn:'Potato', cropHi:'आलू', icon:'🥔', cat:'vegetable', basePrice:920, change:30, trend:'up', unit:'per quintal / प्रति क्विंटल', hist:[840,860,880,900,910,920], msp:null},
+  {id:12, cropEn:'Mustard', cropHi:'सरसों', icon:'🌼', cat:'oilseed', basePrice:5300, change:80, trend:'up', unit:'per quintal / प्रति क्विंटल', hist:[5050,5100,5150,5200,5260,5300], msp:5950},
+  {id:13, cropEn:'Soybean', cropHi:'सोयाबीन', icon:'🫘', cat:'oilseed', basePrice:4100, change:-50, trend:'down', unit:'per quintal / प्रति क्विंटल', hist:[4300,4250,4200,4170,4130,4100], msp:4892},
+  {id:14, cropEn:'Sunflower', cropHi:'सूरजमुखी', icon:'🌻', cat:'oilseed', basePrice:5200, change:120, trend:'up', unit:'per quintal / प्रति क्विंटल', hist:[4900,4980,5040,5100,5150,5200], msp:6760},
+];
+
+// Disease database — full bilingual
+const DISEASES = {
+  leaf_spot: {
+    nameEn:'Cercospora Leaf Spot', nameHi:'पत्ती धब्बा रोग',
+    conf:87, sev:'medium', sevEn:'Moderate', sevHi:'मध्यम',
+    causeEn:'Fungal — Cercospora spp.', causeHi:'फफूंद — सरकोस्पोरा प्रजाति',
+    treatEn:'Apply Mancozeb 75% WP @ 2g/litre water. Spray every 10–14 days.',
+    treatHi:'मैंकोज़ेब 75% WP @ 2 ग्राम/लीटर पानी में मिलाकर छिड़काव करें। 10-14 दिनों में दोहराएं।',
+    prevEn:'Ensure crop spacing, avoid overhead irrigation, use disease-free seeds.',
+    prevHi:'फसलों के बीच उचित दूरी रखें, ऊपर से सिंचाई से बचें, रोगमुक्त बीज उपयोग करें।',
+    color:'#92400e', bg:'#fef3c7', icon:'⚠'
+  },
+  rust: {
+    nameEn:'Wheat Stem Rust', nameHi:'गेहूं का रतुआ रोग',
+    conf:91, sev:'high', sevEn:'Severe', sevHi:'गंभीर',
+    causeEn:'Fungal — Puccinia graminis', causeHi:'फफूंद — पुक्सिनिया ग्रेमिनिस',
+    treatEn:'Spray Propiconazole 25% EC @ 0.1% or Tebuconazole @ 1ml/litre immediately.',
+    treatHi:'प्रोपिकोनाज़ोल 25% EC @ 0.1% या टेबुकोनाज़ोल @ 1 ml/लीटर का तत्काल छिड़काव करें।',
+    prevEn:'Grow rust-resistant wheat varieties (HD-2967, PBW-550). Monitor weekly.',
+    prevHi:'रतुआ-प्रतिरोधी गेहूं की किस्में लगाएं (HD-2967, PBW-550)। साप्ताहिक निगरानी करें।',
+    color:'#991b1b', bg:'#fee2e2', icon:'✕'
+  },
+  blight: {
+    nameEn:'Late Blight', nameHi:'पछेती झुलसा रोग',
+    conf:84, sev:'high', sevEn:'Severe', sevHi:'गंभीर',
+    causeEn:'Oomycete — Phytophthora infestans', causeHi:'कवक — फाइटोफ्थोरा इन्फेस्टैन्स',
+    treatEn:'Spray Metalaxyl + Mancozeb (Ridomil Gold) @ 2.5g/litre. Remove infected plants.',
+    treatHi:'मेटालेक्सिल + मैंकोज़ेब (रिडोमिल गोल्ड) @ 2.5 ग्राम/लीटर छिड़कें। संक्रमित पौधे हटाएं।',
+    prevEn:'Avoid excessive irrigation. Plant in well-drained fields. Use certified seeds.',
+    prevHi:'अत्यधिक सिंचाई से बचें। अच्छे जल निकासी वाले खेतों में बोएं। प्रमाणित बीज उपयोग करें।',
+    color:'#991b1b', bg:'#fee2e2', icon:'✕'
+  },
+  healthy: {
+    nameEn:'No Disease Detected', nameHi:'फसल स्वस्थ है',
+    conf:96, sev:'low', sevEn:'Healthy', sevHi:'स्वस्थ',
+    causeEn:'No pathogen detected in analysis.', causeHi:'विश्लेषण में कोई रोगाणु नहीं पाया गया।',
+    treatEn:'No treatment required. Continue regular monitoring and good practices.',
+    treatHi:'किसी उपचार की आवश्यकता नहीं। नियमित निगरानी और अच्छी कृषि पद्धतियां जारी रखें।',
+    prevEn:'Monitor every 7 days. Maintain proper field hygiene and balanced fertilization.',
+    prevHi:'हर 7 दिन में निगरानी करें। खेत की सफाई और संतुलित खाद प्रबंधन बनाए रखें।',
+    color:'#14532d', bg:'#dcfce7', icon:'✓'
+  }
+};
+
+// Crop recommendations — city zone based + season + water
+const CROP_DB = {
+  north: {
+    kharif: {
+      high:[
+        {en:'Rice',hi:'धान',icon:'🌾',match:95,reasonEn:'North Indian plains with full irrigation are ideal for Kharif paddy. Strong MSP and procurement support.',reasonHi:'पूर्ण सिंचाई वाले उत्तर भारतीय मैदान खरीफ धान के लिए आदर्श हैं। मजबूत MSP और खरीद समर्थन।',tags:[{en:'High Yield',hi:'अधिक उत्पादन'},{en:'MSP Supported',hi:'MSP समर्थित'},{en:'Water Intensive',hi:'पानी की जरूरत'}]},
+        {en:'Maize',hi:'मक्का',icon:'🌽',match:88,reasonEn:'Growing demand from poultry and starch industries. Well-suited for UP/Punjab plains in monsoon.',reasonHi:'मुर्गीपालन और स्टार्च उद्योगों की बढ़ती मांग। मानसून में उत्तर भारतीय मैदानों के लिए उपयुक्त।',tags:[{en:'Market Demand',hi:'बाजार मांग'},{en:'Medium Water',hi:'मध्यम पानी'}]},
+        {en:'Soybean',hi:'सोयाबीन',icon:'🫘',match:78,reasonEn:'Good rotation crop with rising oil demand. Fixes nitrogen in soil for next season.',reasonHi:'बढ़ती तेल मांग के साथ अच्छी रोटेशन फसल। अगले मौसम के लिए मिट्टी में नाइट्रोजन स्थिर करती है।',tags:[{en:'Soil Health',hi:'मिट्टी स्वास्थ्य'},{en:'Protein Crop',hi:'प्रोटीन फसल'}]},
+      ],
+      medium:[
+        {en:'Maize',hi:'मक्का',icon:'🌽',match:92,reasonEn:'Best fit for medium water availability in North India. Strong mandi prices in current season.',reasonHi:'उत्तर भारत में मध्यम पानी के लिए सर्वोत्तम। वर्तमान मौसम में मजबूत मंडी भाव।',tags:[{en:'High Demand',hi:'अधिक मांग'},{en:'Good Returns',hi:'अच्छा मुनाफा'}]},
+        {en:'Arhar Dal',hi:'अरहर दाल',icon:'🫘',match:85,reasonEn:'Pulses thrive with moderate water. High MSP and consistent demand across North India markets.',reasonHi:'दालें मध्यम पानी में अच्छी होती हैं। उत्तर भारत के बाजारों में उच्च MSP और निरंतर मांग।',tags:[{en:'MSP Supported',hi:'MSP समर्थित'},{en:'Nitrogen Fixing',hi:'नाइट्रोजन स्थिरीकरण'}]},
+        {en:'Cotton',hi:'कपास',icon:'🌿',match:72,reasonEn:'Select districts in UP support cotton cultivation. Requires careful pest management.',reasonHi:'UP के कुछ जिलों में कपास खेती होती है। सावधानीपूर्वक कीट प्रबंधन आवश्यक।',tags:[{en:'Cash Crop',hi:'नकदी फसल'}]},
+      ],
+      low:[
+        {en:'Bajra',hi:'बाजरा',icon:'🌾',match:94,reasonEn:'Exceptional drought tolerance. Ideal for rain-fed farming in north India dry zones.',reasonHi:'असाधारण सूखा सहनशीलता। उत्तर भारत के शुष्क क्षेत्रों में वर्षाधारित खेती के लिए आदर्श।',tags:[{en:'Drought Tolerant',hi:'सूखा सहनशील'},{en:'Low Water',hi:'कम पानी'}]},
+        {en:'Moong Dal',hi:'मूंग दाल',icon:'🫘',match:87,reasonEn:'Short 60-day pulse crop, highly water-efficient. Good protein demand and stable prices.',reasonHi:'60 दिन की छोटी दाल फसल, पानी में बेहद कुशल। अच्छी प्रोटीन मांग और स्थिर कीमतें।',tags:[{en:'Water Efficient',hi:'जल कुशल'},{en:'Short Duration',hi:'कम समय'}]},
+        {en:'Sesame',hi:'तिल',icon:'🌿',match:75,reasonEn:'Oilseed with very low water requirement. High MSP announced for current year.',reasonHi:'बहुत कम पानी की आवश्यकता वाला तिलहन। वर्तमान वर्ष के लिए उच्च MSP घोषित।',tags:[{en:'Oilseed',hi:'तिलहन'},{en:'Low Input Cost',hi:'कम लागत'}]},
+      ]
+    },
+    rabi: {
+      high:[
+        {en:'Wheat',hi:'गेहूं',icon:'🌾',match:97,reasonEn:'North India\'s primary Rabi crop. Full irrigation ensures maximum yield. Guaranteed MSP procurement.',reasonHi:'उत्तर भारत की प्राथमिक रबी फसल। पूर्ण सिंचाई से अधिकतम उत्पादन। गारंटीड MSP खरीद।',tags:[{en:'Primary Crop',hi:'मुख्य फसल'},{en:'MSP Guaranteed',hi:'MSP गारंटी'},{en:'High Yield',hi:'अधिक उत्पादन'}]},
+        {en:'Sugarcane',hi:'गन्ना',icon:'🎋',match:89,reasonEn:'UP dominates India\'s sugar production. Long cycle with strong mill procurement at SAP rates.',reasonHi:'UP भारत के चीनी उत्पादन में अग्रणी। SAP दरों पर मिल खरीद के साथ लंबा चक्र।',tags:[{en:'Cash Crop',hi:'नकदी फसल'},{en:'Mill Support',hi:'मिल समर्थन'}]},
+        {en:'Mustard',hi:'सरसों',icon:'🌼',match:82,reasonEn:'Winter oilseed thriving in North India. Strong national demand for oil and mustard cake.',reasonHi:'उत्तर भारत में शीतकालीन तिलहन अच्छा करता है। तेल और खल की मजबूत राष्ट्रीय मांग।',tags:[{en:'Oilseed',hi:'तिलहन'},{en:'Cold Tolerant',hi:'ठंड सहनशील'}]},
+      ],
+      medium:[
+        {en:'Wheat',hi:'गेहूं',icon:'🌾',match:94,reasonEn:'Viable with medium irrigation if timely rainfall supplements. Core crop for North Indian farmers.',reasonHi:'समय पर वर्षा के साथ मध्यम सिंचाई में व्यावहारिक। उत्तर भारतीय किसानों की मुख्य फसल।',tags:[{en:'Primary Crop',hi:'मुख्य फसल'},{en:'MSP Supported',hi:'MSP समर्थित'}]},
+        {en:'Mustard',hi:'सरसों',icon:'🌼',match:90,reasonEn:'Excellent for medium water conditions. Low input cost with high market returns.',reasonHi:'मध्यम पानी के लिए उत्कृष्ट। कम इनपुट लागत के साथ उच्च बाजार रिटर्न।',tags:[{en:'Low Input',hi:'कम लागत'},{en:'High Returns',hi:'अधिक मुनाफा'}]},
+        {en:'Gram (Chana)',hi:'चना',icon:'🫘',match:84,reasonEn:'Rabi pulse with moderate water needs. High protein demand keeps prices consistently stable.',reasonHi:'मध्यम पानी की जरूरत वाली रबी दाल। उच्च प्रोटीन मांग कीमतों को स्थिर रखती है।',tags:[{en:'Pulse',hi:'दाल'},{en:'Stable Price',hi:'स्थिर मूल्य'}]},
+      ],
+      low:[
+        {en:'Mustard',hi:'सरसों',icon:'🌼',match:96,reasonEn:'Most water-efficient Rabi oilseed. Best dryland crop for North India with high MSP.',reasonHi:'सबसे जल-कुशल रबी तिलहन। उच्च MSP के साथ उत्तर भारत के लिए सर्वोत्तम बारानी फसल।',tags:[{en:'Dryland',hi:'बारानी'},{en:'High MSP',hi:'उच्च MSP'}]},
+        {en:'Gram (Chana)',hi:'चना',icon:'🫘',match:89,reasonEn:'Deep roots allow efficient water use in low moisture conditions. Excellent for soil health.',reasonHi:'गहरी जड़ें कम नमी में पानी का कुशल उपयोग करती हैं। मिट्टी के स्वास्थ्य के लिए उत्कृष्ट।',tags:[{en:'Drought Adapted',hi:'सूखा अनुकूल'},{en:'Soil Health',hi:'मिट्टी स्वास्थ्य'}]},
+        {en:'Lentil (Masoor)',hi:'मसूर',icon:'🫘',match:80,reasonEn:'Drought-tolerant pulse with short growing season. Good market demand and stable prices.',reasonHi:'छोटे मौसम वाली सूखा-सहनशील दाल। अच्छी बाजार मांग और स्थिर कीमतें।',tags:[{en:'Short Duration',hi:'कम समय'},{en:'Water Efficient',hi:'जल कुशल'}]},
+      ]
+    },
+    zaid:{
+      high:[
+        {en:'Cucurbits (Lauki)',hi:'लौकी/तोरई',icon:'🥒',match:91,reasonEn:'Summer vegetables high market demand in North India. Good returns with canal irrigation.',reasonHi:'उत्तर भारत में गर्मियों की सब्जियों की अधिक मांग। नहर सिंचाई से अच्छा मुनाफा।',tags:[{en:'High Value',hi:'उच्च मूल्य'},{en:'Market Ready',hi:'बाजार तैयार'}]},
+        {en:'Watermelon',hi:'तरबूज',icon:'🍉',match:86,reasonEn:'Very high summer demand. Good farm-gate prices in local mandis.',reasonHi:'गर्मियों में बहुत अधिक मांग। स्थानीय मंडियों में अच्छे खेत-गेट मूल्य।',tags:[{en:'Cash Crop',hi:'नकदी फसल'},{en:'Summer Demand',hi:'गर्मी मांग'}]},
+        {en:'Moong Dal',hi:'मूंग दाल',icon:'🫘',match:79,reasonEn:'Short 60-day gap crop. Fits perfectly between Rabi harvest and Kharif sowing.',reasonHi:'60 दिन की छोटी अंतराल फसल। रबी कटाई और खरीफ बुवाई के बीच बिल्कुल उपयुक्त।',tags:[{en:'Short Duration',hi:'कम समय'},{en:'Gap Crop',hi:'अंतराल फसल'}]},
+      ],
+      medium:[
+        {en:'Moong Dal',hi:'मूंग दाल',icon:'🫘',match:93,reasonEn:'Best Zaid crop with medium water. Quick turnover between Rabi and Kharif.',reasonHi:'मध्यम पानी के साथ सर्वोत्तम जायद फसल। रबी और खरीफ के बीच त्वरित आय।',tags:[{en:'Gap Crop',hi:'अंतराल फसल'},{en:'Quick Return',hi:'शीघ्र आय'}]},
+        {en:'Sunflower',hi:'सूरजमुखी',icon:'🌻',match:82,reasonEn:'Summer oilseed with moderate water needs. Rising demand from oil extraction units.',reasonHi:'मध्यम पानी आवश्यकता वाला गर्मी तिलहन। तेल निष्कर्षण इकाइयों से बढ़ती मांग।',tags:[{en:'Oilseed',hi:'तिलहन'},{en:'Summer Crop',hi:'गर्मी फसल'}]},
+      ],
+      low:[
+        {en:'Moong Dal',hi:'मूंग दाल',icon:'🫘',match:95,reasonEn:'Top choice for water-scarce Zaid season. Grows on residual soil moisture effectively.',reasonHi:'पानी की कमी वाले जायद मौसम के लिए शीर्ष विकल्प। अवशिष्ट मिट्टी नमी पर प्रभावी रूप से उगती है।',tags:[{en:'Minimal Water',hi:'न्यूनतम पानी'},{en:'Quick Return',hi:'शीघ्र आय'}]},
+      ]
+    }
+  },
+  south: {
+    kharif:{
+      high:[
+        {en:'Rice (Sona Masoori)',hi:'चावल (सोना मसूरी)',icon:'🌾',match:96,reasonEn:'South Indian climate ideal for premium rice varieties. Strong demand from domestic and export markets.',reasonHi:'प्रीमियम चावल किस्मों के लिए दक्षिण भारतीय जलवायु आदर्श। घरेलू और निर्यात बाजारों की मजबूत मांग।',tags:[{en:'Premium Variety',hi:'प्रीमियम किस्म'},{en:'Export Quality',hi:'निर्यात गुणवत्ता'}]},
+        {en:'Sugarcane',hi:'गन्ना',icon:'🎋',match:90,reasonEn:'TN, AP and Karnataka have excellent sugar mill networks. High SAP rates assured.',reasonHi:'TN, AP और कर्नाटक में उत्कृष्ट चीनी मिल नेटवर्क। उच्च SAP दरें सुनिश्चित।',tags:[{en:'Cash Crop',hi:'नकदी फसल'},{en:'Mill Support',hi:'मिल समर्थन'}]},
+        {en:'Banana',hi:'केला',icon:'🍌',match:85,reasonEn:'South India\'s top horticultural cash crop. Year-round demand with good price realization.',reasonHi:'दक्षिण भारत की शीर्ष बागवानी नकदी फसल। अच्छी कीमत के साथ वर्ष भर मांग।',tags:[{en:'Horticulture',hi:'बागवानी'},{en:'Year Round',hi:'साल भर'}]},
+      ],
+      medium:[
+        {en:'Groundnut',hi:'मूंगफली',icon:'🥜',match:92,reasonEn:'Major oilseed of South India. Medium water needs with high oil demand from local industry.',reasonHi:'दक्षिण भारत की प्रमुख तिलहन। स्थानीय उद्योग की उच्च तेल मांग के साथ मध्यम पानी की जरूरत।',tags:[{en:'Oilseed',hi:'तिलहन'},{en:'Local Market',hi:'स्थानीय बाजार'}]},
+        {en:'Cotton',hi:'कपास',icon:'🌿',match:87,reasonEn:'AP and Telangana cotton zones. Medium water efficient with strong textile industry demand.',reasonHi:'AP और तेलंगाना कपास क्षेत्र। कपड़ा उद्योग की मजबूत मांग के साथ मध्यम जल कुशल।',tags:[{en:'Cash Crop',hi:'नकदी फसल'},{en:'Textile Demand',hi:'कपड़ा मांग'}]},
+        {en:'Maize',hi:'मक्का',icon:'🌽',match:78,reasonEn:'Rising feed and starch demand in South. Suitable in mixed cropping systems.',reasonHi:'दक्षिण में बढ़ती चारा और स्टार्च मांग। मिश्रित फसल प्रणालियों में उपयुक्त।',tags:[{en:'Feed Crop',hi:'चारा फसल'}]},
+      ],
+      low:[
+        {en:'Jowar (Sorghum)',hi:'ज्वार',icon:'🌾',match:94,reasonEn:'Drought champion of South India. Excellent for rain-fed dryland farming in dry zones.',reasonHi:'दक्षिण भारत का सूखा चैंपियन। शुष्क क्षेत्रों में वर्षाधारित बारानी खेती के लिए उत्कृष्ट।',tags:[{en:'Drought Champion',hi:'सूखा चैंपियन'},{en:'Dryland',hi:'बारानी'}]},
+        {en:'Groundnut',hi:'मूंगफली',icon:'🥜',match:84,reasonEn:'Relatively drought-tolerant oilseed. Tap roots use deep soil moisture efficiently.',reasonHi:'अपेक्षाकृत सूखा-सहनशील तिलहन। नल जड़ें गहरी मिट्टी की नमी का कुशल उपयोग करती हैं।',tags:[{en:'Drought Tolerant',hi:'सूखा सहनशील'}]},
+        {en:'Red Gram',hi:'लाल चना',icon:'🫘',match:79,reasonEn:'Native to South India. Adapts well to low rainfall conditions with minimal inputs.',reasonHi:'दक्षिण भारत का मूल। न्यूनतम इनपुट के साथ कम वर्षा में अच्छी तरह अनुकूल।',tags:[{en:'Low Input',hi:'कम लागत'},{en:'Native Crop',hi:'देशी फसल'}]},
+      ]
+    },
+    rabi:{
+      high:[
+        {en:'Groundnut (Rabi)',hi:'मूंगफली (रबी)',icon:'🥜',match:90,reasonEn:'Rabi groundnut is a premium product in South India with high oil extraction value.',reasonHi:'रबी मूंगफली दक्षिण भारत में उच्च तेल निष्कर्षण मूल्य के साथ प्रीमियम उत्पाद है।',tags:[{en:'Premium Oil',hi:'प्रीमियम तेल'},{en:'High Value',hi:'उच्च मूल्य'}]},
+        {en:'Sunflower',hi:'सूरजमुखी',icon:'🌻',match:85,reasonEn:'Karnataka and AP are major sunflower hubs. High oil content varieties fetch premium prices.',reasonHi:'कर्नाटक और AP प्रमुख सूरजमुखी केंद्र हैं। उच्च तेल सामग्री किस्में प्रीमियम मूल्य पाती हैं।',tags:[{en:'Oilseed Hub',hi:'तिलहन केंद्र'},{en:'Premium Price',hi:'प्रीमियम मूल्य'}]},
+        {en:'Vegetables',hi:'सब्जियां',icon:'🥦',match:88,reasonEn:'Winter is peak vegetable season in South. High urban demand from metro cities nearby.',reasonHi:'दक्षिण में सर्दी सब्जियों का चरम मौसम है। पास के महानगरों से उच्च शहरी मांग।',tags:[{en:'High Value',hi:'उच्च मूल्य'},{en:'Urban Market',hi:'शहरी बाजार'}]},
+      ],
+      medium:[
+        {en:'Sunflower',hi:'सूरजमुखी',icon:'🌻',match:92,reasonEn:'Best Rabi oilseed for South India with medium water. Excellent market infrastructure.',reasonHi:'मध्यम पानी के साथ दक्षिण भारत के लिए सर्वोत्तम रबी तिलहन। उत्कृष्ट बाजार अवसंरचना।',tags:[{en:'Best Rabi Oilseed',hi:'सर्वोत्तम रबी तिलहन'}]},
+        {en:'Chickpea',hi:'काबुली चना',icon:'🫘',match:80,reasonEn:'Growing demand for premium chickpea varieties. Moderate water needs.',reasonHi:'प्रीमियम काबुली चना किस्मों की बढ़ती मांग। मध्यम पानी की जरूरत।',tags:[{en:'Premium Pulse',hi:'प्रीमियम दाल'}]},
+      ],
+      low:[
+        {en:'Jowar (Rabi)',hi:'ज्वार (रबी)',icon:'🌾',match:91,reasonEn:'Rabi Jowar is staple food grain in dry South India. Very low water requirement.',reasonHi:'रबी ज्वार शुष्क दक्षिण भारत में मुख्य खाद्यान्न है। बहुत कम पानी की आवश्यकता।',tags:[{en:'Staple Crop',hi:'मुख्य फसल'},{en:'Very Low Water',hi:'न्यूनतम पानी'}]},
+        {en:'Mustard',hi:'सरसों',icon:'🌼',match:82,reasonEn:'Can be grown in South Indian winters with minimal water. Dual income from oil and cake.',reasonHi:'न्यूनतम पानी के साथ दक्षिण भारतीय सर्दियों में उगाई जा सकती है। तेल और खल से दोहरी आय।',tags:[{en:'Dual Income',hi:'दोहरी आय'}]},
+      ]
+    },
+    zaid:{
+      high:[
+        {en:'Watermelon',hi:'तरबूज',icon:'🍉',match:95,reasonEn:'Summer staple in South India with extremely high demand. Premium prices in urban markets.',reasonHi:'दक्षिण भारत में गर्मियों की मुख्य फसल, बहुत अधिक मांग। शहरी बाजारों में प्रीमियम कीमतें।',tags:[{en:'Premium Summer Crop',hi:'प्रीमियम गर्मी फसल'}]},
+        {en:'Vegetables',hi:'सब्जियां',icon:'🥒',match:88,reasonEn:'Metro proximity drives premium vegetable prices in summer months.',reasonHi:'महानगरों की निकटता गर्मी के महीनों में प्रीमियम सब्जी कीमतें बढ़ाती है।',tags:[{en:'Metro Market',hi:'महानगर बाजार'}]},
+      ],
+      medium:[{en:'Moong Dal',hi:'मूंग दाल',icon:'🫘',match:88,reasonEn:'Short duration gap filler crop. Good demand in South Indian pulse markets.',reasonHi:'छोटी अवधि की अंतराल फसल। दक्षिण भारतीय दाल बाजारों में अच्छी मांग।',tags:[{en:'Gap Crop',hi:'अंतराल फसल'}]}],
+      low:[{en:'Sesame',hi:'तिल',icon:'🌿',match:90,reasonEn:'Traditional summer crop of South India. Very drought tolerant with premium oil value.',reasonHi:'दक्षिण भारत की पारंपरिक गर्मी फसल। प्रीमियम तेल मूल्य के साथ बहुत सूखा सहनशील।',tags:[{en:'Traditional Crop',hi:'पारंपरिक फसल'},{en:'Premium Oil',hi:'प्रीमियम तेल'}]}]
+    }
+  },
+  west: {
+    kharif:{
+      high:[
+        {en:'Cotton (Bt)',hi:'कपास (Bt)',icon:'🌿',match:97,reasonEn:'Gujarat and Maharashtra are India\'s cotton backbone. High-yield Bt varieties with strong market.',reasonHi:'गुजरात और महाराष्ट्र भारत की कपास रीढ़ हैं। मजबूत बाजार के साथ उच्च-उत्पादन Bt किस्में।',tags:[{en:'Primary Cash Crop',hi:'मुख्य नकदी फसल'},{en:'Export Quality',hi:'निर्यात गुणवत्ता'}]},
+        {en:'Sugarcane',hi:'गन्ना',icon:'🎋',match:88,reasonEn:'Maharashtra is India\'s top sugarcane state. Full irrigation ensures maximum yield.',reasonHi:'महाराष्ट्र भारत का शीर्ष गन्ना राज्य है। पूर्ण सिंचाई से अधिकतम उत्पादन।',tags:[{en:'Top State',hi:'शीर्ष राज्य'},{en:'Mill Procurement',hi:'मिल खरीद'}]},
+        {en:'Rice',hi:'धान',icon:'🌾',match:82,reasonEn:'Coastal Maharashtra and Gujarat growing zones. Premium rice varieties fetch good prices.',reasonHi:'तटीय महाराष्ट्र और गुजरात उत्पादन क्षेत्र। प्रीमियम चावल किस्में अच्छी कीमतें पाती हैं।',tags:[{en:'Coastal Zone',hi:'तटीय क्षेत्र'}]},
+      ],
+      medium:[
+        {en:'Soybean',hi:'सोयाबीन',icon:'🫘',match:93,reasonEn:'Maharashtra is India\'s soybean capital. Medium water efficient with strong processing demand.',reasonHi:'महाराष्ट्र भारत की सोयाबीन राजधानी है। मजबूत प्रसंस्करण मांग के साथ मध्यम जल कुशल।',tags:[{en:'Oil Seed Hub',hi:'तिलहन केंद्र'},{en:'Processing Demand',hi:'प्रसंस्करण मांग'}]},
+        {en:'Cotton',hi:'कपास',icon:'🌿',match:88,reasonEn:'Medium irrigation sufficient for productive cotton in black soil zones of West India.',reasonHi:'पश्चिम भारत के काली मिट्टी क्षेत्रों में उत्पादक कपास के लिए मध्यम सिंचाई पर्याप्त।',tags:[{en:'Black Soil',hi:'काली मिट्टी'},{en:'Cash Crop',hi:'नकदी फसल'}]},
+        {en:'Groundnut',hi:'मूंगफली',icon:'🥜',match:80,reasonEn:'Rajasthan and Gujarat groundnut zones. Established processing infrastructure.',reasonHi:'राजस्थान और गुजरात मूंगफली क्षेत्र। स्थापित प्रसंस्करण अवसंरचना।',tags:[{en:'Processing Hub',hi:'प्रसंस्करण केंद्र'}]},
+      ],
+      low:[
+        {en:'Bajra',hi:'बाजरा',icon:'🌾',match:96,reasonEn:'Rajasthan and Gujarat dry zones — Bajra is the natural choice. Very drought resistant.',reasonHi:'राजस्थान और गुजरात शुष्क क्षेत्र — बाजरा प्राकृतिक विकल्प है। बहुत सूखा प्रतिरोधी।',tags:[{en:'Dryland Champion',hi:'बारानी चैंपियन'},{en:'Drought Resistant',hi:'सूखा प्रतिरोधी'}]},
+        {en:'Cluster Bean (Guar)',hi:'ग्वार फली',icon:'🫘',match:89,reasonEn:'Rajasthan\'s specialty crop with high industrial gum demand. Very drought tolerant.',reasonHi:'राजस्थान की विशेष फसल उच्च औद्योगिक गम मांग के साथ। बहुत सूखा सहनशील।',tags:[{en:'Industrial Demand',hi:'औद्योगिक मांग'},{en:'Specialty Crop',hi:'विशेष फसल'}]},
+        {en:'Moth Bean',hi:'मोठ',icon:'🫘',match:80,reasonEn:'Desert-adapted pulse of Rajasthan. Requires minimal water, good for arid regions.',reasonHi:'राजस्थान की मरुस्थल-अनुकूलित दाल। न्यूनतम पानी आवश्यक, शुष्क क्षेत्रों के लिए अच्छी।',tags:[{en:'Desert Crop',hi:'मरुस्थल फसल'},{en:'Minimal Water',hi:'न्यूनतम पानी'}]},
+      ]
+    },
+    rabi:{
+      high:[
+        {en:'Wheat',hi:'गेहूं',icon:'🌾',match:92,reasonEn:'West India Rabi wheat is high quality. Strong mandi procurement in Punjab-style mandis.',reasonHi:'पश्चिम भारत की रबी गेहूं उच्च गुणवत्ता वाली है। पंजाब-शैली की मंडियों में मजबूत खरीद।',tags:[{en:'High Quality',hi:'उच्च गुणवत्ता'},{en:'MSP Guaranteed',hi:'MSP गारंटी'}]},
+        {en:'Mustard',hi:'सरसों',icon:'🌼',match:88,reasonEn:'Rajasthan is India\'s largest mustard producer. Strong demand from edible oil refineries.',reasonHi:'राजस्थान भारत का सबसे बड़ा सरसों उत्पादक है। खाद्य तेल रिफाइनरियों की मजबूत मांग।',tags:[{en:'Largest Producer',hi:'सबसे बड़ा उत्पादक'},{en:'Refinery Demand',hi:'रिफाइनरी मांग'}]},
+        {en:'Cumin (Jeera)',hi:'जीरा',icon:'🌿',match:86,reasonEn:'Rajasthan and Gujarat exclusive spice crop. Premium global demand, excellent farm income.',reasonHi:'राजस्थान और गुजरात की एक्सक्लूसिव मसाला फसल। प्रीमियम वैश्विक मांग, उत्कृष्ट खेत आय।',tags:[{en:'Spice Crop',hi:'मसाला फसल'},{en:'Global Demand',hi:'वैश्विक मांग'},{en:'Premium Price',hi:'प्रीमियम मूल्य'}]},
+      ],
+      medium:[
+        {en:'Mustard',hi:'सरसों',icon:'🌼',match:95,reasonEn:'Ideal Rabi crop for West India mandis. Excellent price realization in Jaipur and Ahmedabad.',reasonHi:'पश्चिम भारत की मंडियों के लिए आदर्श रबी फसल। जयपुर और अहमदाबाद में उत्कृष्ट मूल्य प्राप्ति।',tags:[{en:'West India Best',hi:'पश्चिम भारत सर्वोत्तम'}]},
+        {en:'Wheat',hi:'गेहूं',icon:'🌾',match:86,reasonEn:'Good returns with medium irrigation. Core staple food grain with MSP support.',reasonHi:'मध्यम सिंचाई के साथ अच्छा मुनाफा। MSP समर्थन के साथ मुख्य खाद्यान्न।',tags:[{en:'MSP Supported',hi:'MSP समर्थित'}]},
+        {en:'Gram (Chana)',hi:'चना',icon:'🫘',match:82,reasonEn:'MP and Rajasthan chana production is nationally significant. Strong pulse market demand.',reasonHi:'MP और राजस्थान का चना उत्पादन राष्ट्रीय स्तर पर महत्वपूर्ण। मजबूत दाल बाजार मांग।',tags:[{en:'National Significance',hi:'राष्ट्रीय महत्व'}]},
+      ],
+      low:[
+        {en:'Mustard',hi:'सरसों',icon:'🌼',match:97,reasonEn:'Best dryland Rabi crop of West India. Rajasthan farmers\' top choice for rain-fed land.',reasonHi:'पश्चिम भारत की सर्वोत्तम बारानी रबी फसल। बारानी जमीन के लिए राजस्थान किसानों की पहली पसंद।',tags:[{en:'No.1 Dryland',hi:'नं.1 बारानी फसल'}]},
+        {en:'Gram (Chana)',hi:'चना',icon:'🫘',match:88,reasonEn:'Deep-rooted legume excels in low water West Indian dry zones.',reasonHi:'गहरी जड़ वाली फलीदार फसल कम पानी वाले पश्चिम भारतीय शुष्क क्षेत्रों में उत्कृष्ट।',tags:[{en:'Deep Root',hi:'गहरी जड़'}]},
+        {en:'Cumin (Jeera)',hi:'जीरा',icon:'🌿',match:83,reasonEn:'Dryland cumin is Rajasthan\'s specialty. Very low water with very high market value.',reasonHi:'बारानी जीरा राजस्थान की विशेषता है। बहुत कम पानी के साथ बहुत उच्च बाजार मूल्य।',tags:[{en:'High Value',hi:'उच्च मूल्य'},{en:'Specialty',hi:'विशेषता'}]},
+      ]
+    },
+    zaid:{
+      high:[{en:'Mango',hi:'आम',icon:'🥭',match:90,reasonEn:'Maharashtra and Gujarat mango orchards are premium. High domestic and export demand.',reasonHi:'महाराष्ट्र और गुजरात के आम बागान प्रीमियम हैं। उच्च घरेलू और निर्यात मांग।',tags:[{en:'Premium Fruit',hi:'प्रीमियम फल'},{en:'Export Demand',hi:'निर्यात मांग'}]}],
+      medium:[{en:'Moong Dal',hi:'मूंग दाल',icon:'🫘',match:88,reasonEn:'Gap filler crop for West India Zaid. Quick returns with moderate water.',reasonHi:'पश्चिम भारत के जायद के लिए अंतराल भरने वाली फसल। मध्यम पानी के साथ शीघ्र आय।',tags:[{en:'Gap Filler',hi:'अंतराल भरने वाली'}]}],
+      low:[{en:'Sesame',hi:'तिल',icon:'🌿',match:92,reasonEn:'Best dryland Zaid oilseed for West India dry zones. Very high MSP announced.',reasonHi:'पश्चिम भारत के शुष्क क्षेत्रों के लिए सर्वोत्तम बारानी जायद तिलहन। बहुत उच्च MSP घोषित।',tags:[{en:'Very High MSP',hi:'बहुत उच्च MSP'}]}]
+    }
+  },
+  central: {
+    kharif:{
+      high:[
+        {en:'Soybean',hi:'सोयाबीन',icon:'🫘',match:97,reasonEn:'MP is India\'s soybean capital. Central India climate perfect for high-yield soybean.',reasonHi:'MP भारत की सोयाबीन राजधानी है। केंद्रीय भारत की जलवायु उच्च-उत्पादन सोयाबीन के लिए सर्वोत्तम।',tags:[{en:'Capital State',hi:'राजधानी राज्य'},{en:'Processing Hub',hi:'प्रसंस्करण केंद्र'}]},
+        {en:'Rice',hi:'धान',icon:'🌾',match:88,reasonEn:'Chhattisgarh and eastern MP are major rice belts. Full irrigation zones highly productive.',reasonHi:'छत्तीसगढ़ और पूर्वी MP प्रमुख चावल पेटियां हैं। पूर्ण सिंचाई क्षेत्र अत्यधिक उत्पादक।',tags:[{en:'Rice Belt',hi:'चावल पेटी'},{en:'MSP Supported',hi:'MSP समर्थित'}]},
+        {en:'Cotton',hi:'कपास',icon:'🌿',match:84,reasonEn:'Central India black soil ideal for long-staple cotton. Strong textile mill proximity.',reasonHi:'केंद्रीय भारत की काली मिट्टी लंबे रेशे वाली कपास के लिए आदर्श। मजबूत कपड़ा मिल निकटता।',tags:[{en:'Black Soil Advantage',hi:'काली मिट्टी लाभ'}]},
+      ],
+      medium:[
+        {en:'Soybean',hi:'सोयाबीन',icon:'🫘',match:94,reasonEn:'Core crop of Central India. Works excellently in medium water zones of MP and Vidarbha.',reasonHi:'केंद्रीय भारत की मुख्य फसल। MP और विदर्भ के मध्यम पानी क्षेत्रों में उत्कृष्ट।',tags:[{en:'Core Crop',hi:'मुख्य फसल'}]},
+        {en:'Arhar Dal',hi:'अरहर दाल',icon:'🫘',match:85,reasonEn:'Medium water efficient. Central Indian pulse with high MSP and stable demand.',reasonHi:'मध्यम जल कुशल। उच्च MSP और स्थिर मांग के साथ केंद्रीय भारतीय दाल।',tags:[{en:'High MSP',hi:'उच्च MSP'}]},
+      ],
+      low:[
+        {en:'Soybean',hi:'सोयाबीन',icon:'🫘',match:85,reasonEn:'Somewhat drought tolerant. Even in lower rainfall years MP soybean performs well.',reasonHi:'कुछ हद तक सूखा सहनशील। कम वर्षा वाले वर्षों में भी MP सोयाबीन अच्छा प्रदर्शन करती है।',tags:[{en:'Resilient Crop',hi:'लचीली फसल'}]},
+        {en:'Arhar Dal',hi:'अरहर दाल',icon:'🫘',match:90,reasonEn:'Drought resilient pulse ideal for low water central India zones.',reasonHi:'कम पानी वाले केंद्रीय भारत क्षेत्रों के लिए आदर्श सूखा लचीली दाल।',tags:[{en:'Drought Resilient',hi:'सूखा लचीला'}]},
+        {en:'Sesame',hi:'तिल',icon:'🌿',match:78,reasonEn:'Low water oilseed suited for dry tracts of central India.',reasonHi:'केंद्रीय भारत के शुष्क क्षेत्रों के लिए उपयुक्त कम पानी तिलहन।',tags:[{en:'Dry Tract Suitable',hi:'शुष्क क्षेत्र उपयुक्त'}]},
+      ]
+    },
+    rabi:{
+      high:[
+        {en:'Wheat',hi:'गेहूं',icon:'🌾',match:90,reasonEn:'MP wheat is renowned for quality. Irrigated zones deliver excellent yields.',reasonHi:'MP गेहूं गुणवत्ता के लिए प्रसिद्ध है। सिंचित क्षेत्र उत्कृष्ट उत्पादन देते हैं।',tags:[{en:'Quality Wheat',hi:'गुणवत्ता गेहूं'}]},
+        {en:'Gram (Chana)',hi:'चना',icon:'🫘',match:92,reasonEn:'MP is India\'s top chana producing state. Superb climate for winter pulse growing.',reasonHi:'MP भारत का शीर्ष चना उत्पादक राज्य है। शीतकालीन दाल उत्पादन के लिए शानदार जलवायु।',tags:[{en:'Top Producer',hi:'शीर्ष उत्पादक'},{en:'MSP Supported',hi:'MSP समर्थित'}]},
+        {en:'Mustard',hi:'सरसों',icon:'🌼',match:85,reasonEn:'Central Indian mustard with growing oilseed processing industry in Indore.',reasonHi:'इंदौर में बढ़ते तिलहन प्रसंस्करण उद्योग के साथ केंद्रीय भारतीय सरसों।',tags:[{en:'Processing Hub',hi:'प्रसंस्करण केंद्र'}]},
+      ],
+      medium:[
+        {en:'Gram (Chana)',hi:'चना',icon:'🫘',match:95,reasonEn:'Central India\'s most profitable Rabi crop with medium water. MSP + open market demand.',reasonHi:'मध्यम पानी के साथ केंद्रीय भारत की सबसे लाभदायक रबी फसल। MSP + खुली बाजार मांग।',tags:[{en:'Most Profitable',hi:'सबसे लाभदायक'}]},
+        {en:'Lentil (Masoor)',hi:'मसूर',icon:'🫘',match:85,reasonEn:'Short duration legume well-suited to central India\'s moderate Rabi climate.',reasonHi:'केंद्रीय भारत की मध्यम रबी जलवायु के लिए उपयुक्त छोटी अवधि की फलीदार फसल।',tags:[{en:'Short Duration',hi:'कम समय'}]},
+        {en:'Wheat',hi:'गेहूं',icon:'🌾',match:84,reasonEn:'Medium irrigated wheat with good yield in central black soil zones.',reasonHi:'केंद्रीय काली मिट्टी क्षेत्रों में अच्छे उत्पादन के साथ मध्यम सिंचित गेहूं।',tags:[{en:'Black Soil',hi:'काली मिट्टी'}]},
+      ],
+      low:[
+        {en:'Gram (Chana)',hi:'चना',icon:'🫘',match:92,reasonEn:'Low water champion Rabi crop of Central India. MP is world-renowned for dryland chana.',reasonHi:'केंद्रीय भारत की कम पानी चैंपियन रबी फसल। MP बारानी चने के लिए विश्व-प्रसिद्ध है।',tags:[{en:'World Renowned',hi:'विश्व प्रसिद्ध'}]},
+        {en:'Lentil (Masoor)',hi:'मसूर',icon:'🫘',match:84,reasonEn:'Thrives on minimal moisture. Short cycle suits dryland farmers of Central India.',reasonHi:'न्यूनतम नमी में फलती-फूलती है। छोटा चक्र केंद्रीय भारत के बारानी किसानों के लिए उपयुक्त।',tags:[{en:'Minimal Moisture',hi:'न्यूनतम नमी'}]},
+      ]
+    },
+    zaid:{
+      high:[{en:'Vegetables',hi:'सब्जियां',icon:'🥦',match:90,reasonEn:'Indore and Bhopal proximity drives high vegetable demand in Zaid season.',reasonHi:'इंदौर और भोपाल की निकटता जायद मौसम में उच्च सब्जी मांग बढ़ाती है।',tags:[{en:'Metro Demand',hi:'शहर मांग'}]}],
+      medium:[{en:'Moong Dal',hi:'मूंग दाल',icon:'🫘',match:90,reasonEn:'Best short-duration Zaid crop for Central India with medium water.',reasonHi:'मध्यम पानी के साथ केंद्रीय भारत के लिए सर्वोत्तम छोटी-अवधि जायद फसल।',tags:[{en:'Quick Income',hi:'शीघ्र आय'}]}],
+      low:[{en:'Moong Dal',hi:'मूंग दाल',icon:'🫘',match:88,reasonEn:'Minimal water Zaid option. Residual soil moisture sufficient for growth.',reasonHi:'न्यूनतम पानी जायद विकल्प। विकास के लिए अवशिष्ट मिट्टी नमी पर्याप्त।',tags:[{en:'Residual Moisture',hi:'अवशिष्ट नमी'}]}]
+    }
+  },
+  east: {
+    kharif:{
+      high:[
+        {en:'Rice (Boro)',hi:'धान (बोरो)',icon:'🌾',match:96,reasonEn:'West Bengal, Bihar and Odisha are India\'s eastern rice bowl. Boro rice with full irrigation.',reasonHi:'पश्चिम बंगाल, बिहार और ओडिशा भारत का पूर्वी चावल का कटोरा हैं। पूर्ण सिंचाई के साथ बोरो धान।',tags:[{en:'Rice Bowl',hi:'चावल कटोरा'},{en:'MSP Supported',hi:'MSP समर्थित'}]},
+        {en:'Jute',hi:'जूट',icon:'🌿',match:88,reasonEn:'Bengal and Bihar jute is globally demanded. High humidity Kharif crop with strong markets.',reasonHi:'बंगाल और बिहार का जूट वैश्विक स्तर पर मांग में है। मजबूत बाजारों के साथ उच्च आर्द्रता खरीफ फसल।',tags:[{en:'Global Demand',hi:'वैश्विक मांग'},{en:'Fiber Crop',hi:'रेशा फसल'}]},
+        {en:'Maize',hi:'मक्का',icon:'🌽',match:82,reasonEn:'Bihar growing maize corridor. Feed and starch industry demand is growing rapidly.',reasonHi:'बिहार बढ़ता मक्का गलियारा। चारा और स्टार्च उद्योग की मांग तेजी से बढ़ रही है।',tags:[{en:'Growing Market',hi:'बढ़ता बाजार'}]},
+      ],
+      medium:[
+        {en:'Rice',hi:'धान',icon:'🌾',match:92,reasonEn:'Medium irrigation rice growing in East India. Good MSP and paddy procurement system.',reasonHi:'पूर्वी भारत में मध्यम सिंचाई चावल उत्पादन। अच्छी MSP और धान खरीद प्रणाली।',tags:[{en:'Good MSP',hi:'अच्छी MSP'}]},
+        {en:'Maize',hi:'मक्का',icon:'🌽',match:85,reasonEn:'Bihar maize belt expanding. Good demand from animal feed and ethanol sectors.',reasonHi:'बिहार मक्का पेटी विस्तार हो रही है। पशु आहार और इथेनॉल क्षेत्रों की अच्छी मांग।',tags:[{en:'Ethanol Demand',hi:'इथेनॉल मांग'}]},
+      ],
+      low:[
+        {en:'Arhar Dal',hi:'अरहर दाल',icon:'🫘',match:88,reasonEn:'Bihar and Jharkhand dryland pulse. Drought tolerant with good local market prices.',reasonHi:'बिहार और झारखंड की बारानी दाल। अच्छे स्थानीय बाजार मूल्यों के साथ सूखा सहनशील।',tags:[{en:'Dryland Pulse',hi:'बारानी दाल'}]},
+        {en:'Moong Dal',hi:'मूंग दाल',icon:'🫘',match:82,reasonEn:'Short duration crop suitable for rain-fed East Indian farming.',reasonHi:'वर्षाधारित पूर्वी भारतीय खेती के लिए उपयुक्त छोटी अवधि की फसल।',tags:[{en:'Rain Fed',hi:'वर्षाधारित'}]},
+      ]
+    },
+    rabi:{
+      high:[
+        {en:'Wheat',hi:'गेहूं',icon:'🌾',match:90,reasonEn:'Bihar and UP border wheat cultivation. Full irrigation delivers top yields.',reasonHi:'बिहार और UP सीमा गेहूं खेती। पूर्ण सिंचाई शीर्ष उत्पादन देती है।',tags:[{en:'High Yield Zone',hi:'उच्च उत्पादन क्षेत्र'}]},
+        {en:'Mustard',hi:'सरसों',icon:'🌼',match:87,reasonEn:'Eastern India mustard is growing. Strong demand from Kolkata edible oil refineries.',reasonHi:'पूर्वी भारत की सरसों बढ़ रही है। कोलकाता खाद्य तेल रिफाइनरियों की मजबूत मांग।',tags:[{en:'Refinery Demand',hi:'रिफाइनरी मांग'}]},
+        {en:'Potato',hi:'आलू',icon:'🥔',match:85,reasonEn:'WB and UP potato belt — strong cold storage infrastructure in the east.',reasonHi:'WB और UP आलू पेटी — पूर्व में मजबूत शीत भंडारण अवसंरचना।',tags:[{en:'Cold Storage',hi:'शीत भंडारण'},{en:'Strong Infrastructure',hi:'मजबूत अवसंरचना'}]},
+      ],
+      medium:[
+        {en:'Wheat',hi:'गेहूं',icon:'🌾',match:88,reasonEn:'Medium irrigated wheat in eastern plains. Government procurement well organized.',reasonHi:'पूर्वी मैदानों में मध्यम सिंचित गेहूं। सरकारी खरीद अच्छी तरह संगठित।',tags:[{en:'Govt Procurement',hi:'सरकारी खरीद'}]},
+        {en:'Potato',hi:'आलू',icon:'🥔',match:84,reasonEn:'WB and Bihar potato — major supply to Eastern metro markets. Good prices.',reasonHi:'WB और बिहार आलू — पूर्वी महानगर बाजारों को प्रमुख आपूर्ति। अच्छी कीमतें।',tags:[{en:'Metro Supply',hi:'महानगर आपूर्ति'}]},
+        {en:'Lentil (Masoor)',hi:'मसूर',icon:'🫘',match:80,reasonEn:'Eastern India masoor is locally significant. Good price realization in local mandis.',reasonHi:'पूर्वी भारत की मसूर स्थानीय स्तर पर महत्वपूर्ण। स्थानीय मंडियों में अच्छी मूल्य प्राप्ति।',tags:[{en:'Local Significance',hi:'स्थानीय महत्व'}]},
+      ],
+      low:[
+        {en:'Lentil (Masoor)',hi:'मसूर',icon:'🫘',match:90,reasonEn:'Dryland masoor is Bihar\'s specialty. Deep roots use residual moisture effectively.',reasonHi:'बारानी मसूर बिहार की विशेषता है। गहरी जड़ें अवशिष्ट नमी का प्रभावी उपयोग करती हैं।',tags:[{en:'Bihar Specialty',hi:'बिहार विशेषता'}]},
+        {en:'Gram (Chana)',hi:'चना',icon:'🫘',match:84,reasonEn:'Growing in low water conditions of eastern dry zones. Reliable MSP support.',reasonHi:'पूर्वी शुष्क क्षेत्रों की कम पानी स्थितियों में उगाना। विश्वसनीय MSP समर्थन।',tags:[{en:'Reliable MSP',hi:'विश्वसनीय MSP'}]},
+      ]
+    },
+    zaid:{
+      high:[{en:'Vegetables',hi:'सब्जियां',icon:'🥦',match:92,reasonEn:'Kolkata metro drives massive summer vegetable demand. Premium price realization.',reasonHi:'कोलकाता महानगर बड़ी गर्मी सब्जी मांग बढ़ाता है। प्रीमियम मूल्य प्राप्ति।',tags:[{en:'Metro Market',hi:'महानगर बाजार'}]}],
+      medium:[{en:'Moong Dal',hi:'मूंग दाल',icon:'🫘',match:88,reasonEn:'Classic Zaid crop in Eastern India between Rabi and Kharif season.',reasonHi:'रबी और खरीफ मौसम के बीच पूर्वी भारत में क्लासिक जायद फसल।',tags:[{en:'Classic Gap Crop',hi:'क्लासिक अंतराल फसल'}]}],
+      low:[{en:'Moong Dal',hi:'मूंग दाल',icon:'🫘',match:86,reasonEn:'Residual moisture farming in Zaid suits moong dal in eastern dry zones.',reasonHi:'जायद में अवशिष्ट नमी खेती पूर्वी शुष्क क्षेत्रों में मूंग दाल के लिए उपयुक्त।',tags:[{en:'Residual Moisture',hi:'अवशिष्ट नमी'}]}]
+    }
+  }
+};
+
+/* =============================================
+   STATE
+   ============================================= */
+let selectedCity = null;
+let selectedSample = null;
+let voiceActive = false;
+let currentFilter = 'all';
+
+/* =============================================
+   STATUS TIME
+   ============================================= */
+function updateTime() {
+  const now = new Date();
+  const h = now.getHours().toString().padStart(2,'0');
+  const m = now.getMinutes().toString().padStart(2,'0');
+  const t = h + ':' + m;
+  document.querySelectorAll('[id$="StatusTime"], #statusTime').forEach(el => { if(el) el.textContent = t; });
+}
+updateTime();
+setInterval(updateTime, 10000);
+
+/* =============================================
+   NAVIGATION
+   ============================================= */
+function navigate(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  if (id === 'market') renderMarket(currentFilter);
+  updateRecCityDisplay();
+}
+
+/* =============================================
+   CITY MODAL
+   ============================================= */
+let cityFilterText = '';
+
+function openCityModal() {
+  cityFilterText = '';
+  document.getElementById('citySearch').value = '';
+  renderCityList('');
+  document.getElementById('cityModal').classList.add('show');
+}
+
+function closeCityModal(e) {
+  if (e.target === document.getElementById('cityModal')) {
+    document.getElementById('cityModal').classList.remove('show');
+  }
+}
+
+function filterCities(val) {
+  cityFilterText = val.toLowerCase();
+  renderCityList(cityFilterText);
+}
+
+function renderCityList(filter) {
+  const list = document.getElementById('cityList');
+  const filtered = CITIES.filter(c =>
+    c.en.toLowerCase().includes(filter) ||
+    c.hi.includes(filter) ||
+    c.state.toLowerCase().includes(filter)
+  );
+  list.innerHTML = filtered.map(c => `
+    <div class="city-item ${selectedCity && selectedCity.id === c.id ? 'selected' : ''}" onclick="selectCity('${c.id}')">
+      <div class="city-item-icon">${c.icon}</div>
+      <div class="city-item-texts">
+        <div class="city-item-en">${c.en}</div>
+        <div class="city-item-hi">${c.hi}</div>
+        <div class="city-item-state">${c.state} · ${c.stateHi}</div>
+      </div>
+      <div class="city-item-check">✓</div>
+    </div>
+  `).join('');
+}
+
+function selectCity(id) {
+  selectedCity = CITIES.find(c => c.id === id);
+  document.getElementById('cityModal').classList.remove('show');
+  updateAllCityDisplays();
+  if (document.getElementById('screen-market').classList.contains('active')) {
+    renderMarket(currentFilter);
+  }
+  showToast(
+    'City set: ' + selectedCity.en,
+    'शहर चुना: ' + selectedCity.hi
+  );
+}
+
+function updateAllCityDisplays() {
+  if (!selectedCity) return;
+  document.getElementById('home-city-en').textContent = selectedCity.en + ', ' + selectedCity.state;
+  document.getElementById('home-city-hi').textContent = selectedCity.hi + ', ' + selectedCity.stateHi;
+  document.getElementById('weatherTemp').textContent = selectedCity.temp;
+  document.getElementById('weatherDesc').textContent = selectedCity.weather;
+  document.getElementById('weatherHumid').textContent = 'Humidity ' + selectedCity.humid;
+  document.getElementById('mktCityEn').textContent = selectedCity.mandis[0] + ' · ' + selectedCity.en;
+  document.getElementById('mktCityHi').textContent = selectedCity.hi + ' मंडी';
+  updateRecCityDisplay();
+}
+
+function updateRecCityDisplay() {
+  if (selectedCity) {
+    document.getElementById('recCityEn').textContent = selectedCity.en + ', ' + selectedCity.state;
+    document.getElementById('recCityHi').textContent = selectedCity.hi + ', ' + selectedCity.stateHi;
+  } else {
+    document.getElementById('recCityEn').textContent = 'No city selected — tap to choose';
+    document.getElementById('recCityHi').textContent = 'शहर नहीं चुना — टैप करें';
+  }
+}
+
+/* =============================================
+   DISEASE DETECTION
+   ============================================= */
+function pickSample(e, key) {
+  e.stopPropagation();
+  selectedSample = key;
+  document.querySelectorAll('.sample-pill').forEach(p => p.classList.remove('sel'));
+  e.currentTarget.classList.add('sel');
+  document.getElementById('uploadPlaceholder').querySelector('.upload-en').textContent = 'Sample selected';
+  document.getElementById('uploadZone').classList.add('has-img');
+}
+
+function handleUpload(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const keys = Object.keys(DISEASES);
+  selectedSample = keys[Math.floor(Math.random() * keys.length)];
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const prev = document.getElementById('uploadPreview');
+    prev.src = ev.target.result;
+    prev.classList.add('show');
+    document.getElementById('uploadPlaceholder').style.display = 'none';
+    document.getElementById('uploadZone').classList.add('has-img');
+  };
+  reader.readAsDataURL(f);
+}
+
+function runDiseaseAnalysis() {
+  if (!selectedSample) {
+    showToast('Select a sample or upload photo', 'सैंपल चुनें या फोटो अपलोड करें');
+    return;
+  }
+  const load = document.getElementById('diseaseLoad');
+  load.classList.add('show');
+  document.getElementById('analyzeBtn').disabled = true;
+  document.getElementById('ds2').classList.add('done');
+
+  setTimeout(() => {
+    load.classList.remove('show');
+    document.getElementById('analyzeBtn').disabled = false;
+    document.getElementById('ds3').classList.add('done');
+    showDiseaseResult(selectedSample);
+  }, 2200);
+}
+
+function showDiseaseResult(key) {
+  const d = DISEASES[key];
+  const card = document.getElementById('diseaseResult');
+  card.classList.add('show');
+
+  const head = document.getElementById('resultHead');
+  head.style.background = d.bg;
+  head.style.color = d.color;
+  document.getElementById('rIcon').textContent = d.icon;
+  document.getElementById('rNameEn').textContent = d.nameEn;
+  document.getElementById('rNameHi').textContent = d.nameHi;
+
+  const cl = d.sev === 'high' ? 'badge-h' : d.sev === 'medium' ? 'badge-m' : 'badge-l';
+  document.getElementById('rSev').innerHTML = `<span class="badge ${cl}">${d.sevEn} / ${d.sevHi}</span>`;
+  document.getElementById('rCauseEn').textContent = d.causeEn;
+  document.getElementById('rCauseHi').textContent = d.causeHi;
+  document.getElementById('rTreatEn').textContent = d.treatEn;
+  document.getElementById('rTreatHi').textContent = d.treatHi;
+  document.getElementById('rPrevEn').textContent = d.prevEn;
+  document.getElementById('rPrevHi').textContent = d.prevHi;
+
+  document.getElementById('confVal').textContent = d.conf + '%';
+  const bar = document.getElementById('confBar');
+  bar.style.width = '0%';
+  setTimeout(() => { bar.style.width = d.conf + '%'; }, 80);
+
+  setTimeout(() => card.scrollIntoView({ behavior:'smooth', block:'nearest' }), 350);
+}
+
+/* =============================================
+   CROP RECOMMENDATIONS
+   ============================================= */
+function getRecommendations() {
+  if (!selectedCity) {
+    showToast('Please select your city first', 'पहले अपना शहर चुनें');
+    openCityModal();
+    return;
+  }
+  const season = document.getElementById('seasonSel').value;
+  const water  = document.getElementById('waterSel').value;
+  if (!season || !water) {
+    showToast('Please fill all fields', 'सभी जानकारी भरें');
+    return;
+  }
+
+  const load = document.getElementById('recLoad');
+  load.classList.add('show');
+
+  setTimeout(() => {
+    load.classList.remove('show');
+
+    const zone = selectedCity.zone;
+    const zoneData = CROP_DB[zone] || CROP_DB['north'];
+    const seasonData = zoneData[season] || zoneData['rabi'];
+    const crops = (seasonData[water] || seasonData['medium'] || []).slice(0,3);
+
+    renderCropCards(crops);
+  }, 1800);
+}
+
+function renderCropCards(crops) {
+  const list = document.getElementById('cropList');
+  const res  = document.getElementById('recResults');
+  res.style.display = 'block';
+  list.innerHTML = '';
+
+  crops.forEach((crop, i) => {
+    const card = document.createElement('div');
+    card.className = 'crop-card';
+    card.style.transitionDelay = (i * .12) + 's';
+    card.innerHTML = `
+      <div class="crop-emoji">${crop.icon}</div>
+      <div class="crop-info">
+        <div class="crop-name-en">${crop.en}</div>
+        <div class="crop-name-hi">${crop.hi}</div>
+        ${selectedCity ? `<div class="crop-city-badge">📍 ${selectedCity.en} · ${selectedCity.hi}</div>` : ''}
+        <div class="crop-reason-en">${crop.reasonEn}</div>
+        <div class="crop-reason-hi">${crop.reasonHi}</div>
+        <div class="crop-tags">${crop.tags.map(t => `<span class="ctag">${t.en} · <span class="ctag-hi">${t.hi}</span></span>`).join('')}</div>
+      </div>
+      <div class="match-pct">${crop.match}%</div>
+    `;
+    list.appendChild(card);
+    setTimeout(() => card.classList.add('vis'), 60 + i * 140);
+  });
+
+  setTimeout(() => res.scrollIntoView({ behavior:'smooth', block:'start' }), 400);
+}
+
+/* =============================================
+   MARKET PRICES
+   ============================================= */
+function getCityPrice(basePrice) {
+  if (!selectedCity) return basePrice;
+  const mod = ZONE_MODS[selectedCity.zone] || 1;
+  // Add a small city-specific variance
+  const cityHash = selectedCity.id.charCodeAt(0) + selectedCity.id.charCodeAt(1);
+  const variance = ((cityHash % 7) - 3) * 10;
+  return Math.round(basePrice * mod + variance);
+}
+
+function getCityMandi(item) {
+  if (!selectedCity) return 'Select city for local prices';
+  return selectedCity.mandis[item.id % selectedCity.mandis.length];
+}
+
+function renderMarket(filter) {
+  currentFilter = filter;
+  const list = document.getElementById('priceList');
+  const data = filter === 'all' ? BASE_MARKET : BASE_MARKET.filter(d => d.cat === filter);
+  list.innerHTML = '';
+
+  data.forEach(item => {
+    const price = getCityPrice(item.basePrice);
+    const change = item.change;
+    const mandi = getCityMandi(item);
+    const trendHtml = item.trend === 'up'
+      ? `<span class="p-trend up">▲ ₹${Math.abs(change)} Rising / बढ़त</span>`
+      : item.trend === 'down'
+      ? `<span class="p-trend down">▼ ₹${Math.abs(change)} Falling / गिरावट</span>`
+      : `<span class="p-trend stable">— Stable / स्थिर</span>`;
+
+    const card = document.createElement('div');
+    card.className = 'price-card';
+    card.onclick = () => showSheet(item, price, mandi);
+    card.innerHTML = `
+      <div class="p-icon">${item.icon}</div>
+      <div class="p-info">
+        <div class="p-crop-en">${item.cropEn} · <span style="font-family:var(--font-hi);font-size:13px;font-weight:400">${item.cropHi}</span></div>
+        <div class="p-mandi">📍 ${mandi}</div>
+      </div>
+      <div class="p-right">
+        <div class="p-amount">₹${price.toLocaleString('en-IN')}</div>
+        <div class="p-unit">${item.unit}</div>
+        ${trendHtml}
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function filterMkt(cat, el) {
+  document.querySelectorAll('#mktFilter .chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  renderMarket(cat);
+}
+
+/* =============================================
+   PRICE DETAIL SHEET
+   ============================================= */
+function showSheet(item, price, mandi) {
+  const months = ['Oct','Nov','Dec','Jan','Feb','Mar'];
+  const hist = item.hist.map(v => getCityPrice(v));
+  const maxH = Math.max(...hist);
+
+  const bars = hist.map((v, i) => {
+    const h = Math.round((v / maxH) * 75);
+    const isPeak = v === maxH;
+    return `<div class="bar ${isPeak ? 'peak' : ''}" style="height:${h}px">
+      <div class="bv">₹${(v/100).toFixed(0)}k</div>
+      <div class="bl">${months[i]}</div>
+    </div>`;
+  }).join('');
+
+  const trendEn = item.trend === 'up' ? `▲ ₹${item.change} Rising` : item.trend === 'down' ? `▼ ₹${Math.abs(item.change)} Falling` : '— Stable';
+  const trendHi = item.trend === 'up' ? `▲ ₹${item.change} बढ़त` : item.trend === 'down' ? `▼ ₹${Math.abs(item.change)} गिरावट` : '— स्थिर';
+  const trendCls = item.trend === 'up' ? 'up' : item.trend === 'down' ? 'down' : 'stable';
+  const mspRow = item.msp ? `
+    <div class="sheet-info-row">
+      <div class="shi-left"><div class="shi-key-en">MSP 2025-26</div><div class="shi-key-hi">न्यूनतम समर्थन मूल्य</div></div>
+      <div><div class="shi-val" style="color:var(--g700)">₹${item.msp.toLocaleString('en-IN')}</div><div class="shi-val-hi" style="color:var(--g600)">प्रति क्विंटल</div></div>
+    </div>
+  ` : '';
+
+  document.getElementById('sheetContent').innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-crop-row">
+      <div class="sheet-icon">${item.icon}</div>
+      <div>
+        <div class="sheet-crop-en">${item.cropEn}</div>
+        <div class="sheet-crop-hi">${item.cropHi}</div>
+      </div>
+      <div class="sheet-price-block">
+        <div class="sheet-price-en">₹${price.toLocaleString('en-IN')}</div>
+        <div class="sheet-price-hi">प्रति क्विंटल</div>
+      </div>
+    </div>
+    <div class="chart-label">6-Month Price Trend · 6 माह का मूल्य रुझान</div>
+    <div class="bar-chart" style="margin-top:24px">${bars}</div>
+    <div style="margin-top:24px">
+      <div class="sheet-info-row">
+        <div class="shi-left"><div class="shi-key-en">Market / मंडी</div></div>
+        <div class="shi-val">${mandi}</div>
+      </div>
+      <div class="sheet-info-row">
+        <div class="shi-left"><div class="shi-key-en">City</div><div class="shi-key-hi">शहर</div></div>
+        <div><div class="shi-val">${selectedCity ? selectedCity.en : 'Not set'}</div><div class="shi-val-hi">${selectedCity ? selectedCity.hi : 'चयन नहीं'}</div></div>
+      </div>
+      <div class="sheet-info-row">
+        <div class="shi-left"><div class="shi-key-en">Current Price</div><div class="shi-key-hi">वर्तमान मूल्य</div></div>
+        <div><div class="shi-val" style="font-size:18px">₹${price.toLocaleString('en-IN')}</div><div class="shi-val-hi">प्रति क्विंटल</div></div>
+      </div>
+      <div class="sheet-info-row">
+        <div class="shi-left"><div class="shi-key-en">Trend</div><div class="shi-key-hi">रुझान</div></div>
+        <div><div class="shi-val ${trendCls}">${trendEn}</div><div class="shi-val-hi ${trendCls}">${trendHi}</div></div>
+      </div>
+      ${mspRow}
+      <div class="sheet-info-row">
+        <div class="shi-left"><div class="shi-key-en">Category</div><div class="shi-key-hi">श्रेणी</div></div>
+        <div class="shi-val" style="text-transform:capitalize">${item.cat}</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('sheetOverlay').classList.add('show');
+}
+
+function closeSheet(e) {
+  if (e.target === document.getElementById('sheetOverlay')) {
+    document.getElementById('sheetOverlay').classList.remove('show');
+  }
+}
+
+/* =============================================
+   VOICE FAB
+   ============================================= */
+function toggleVoice() {
+  voiceActive = !voiceActive;
+  const fab = document.getElementById('voiceFab');
+  fab.classList.toggle('rec', voiceActive);
+  if (voiceActive) {
+    showToast('Listening... speak now', 'सुन रहे हैं... बोलिए');
+    setTimeout(() => {
+      voiceActive = false;
+      fab.classList.remove('rec');
+      showToast('Voice received — processing', 'आवाज मिली — प्रक्रिया हो रही है');
+    }, 3000);
+  }
+}
+
+/* =============================================
+   TOAST
+   ============================================= */
+function showToast(en, hi) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-en').textContent = en;
+  document.getElementById('toast-hi').textContent = hi || '';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* =============================================
+   CONNECTIVITY
+   ============================================= */
+function checkNet() {
+  document.getElementById('offlineStrip').classList.toggle('show', !navigator.onLine);
+}
+window.addEventListener('online', checkNet);
+window.addEventListener('offline', checkNet);
+checkNet();
+
+/* =============================================
+   INIT
+   ============================================= */
+renderCityList('');
+renderMarket('all');
+</script>
+</body>
+</html>
